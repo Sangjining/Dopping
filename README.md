@@ -1,12 +1,23 @@
-# React + Vite
+# Dopping
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Dopping**은 펀딩 기반의 쇼핑몰 웹 애플리케이션입니다.  
+사용자는 상품을 탐색하고 원하는 상품에 펀딩을 참여할 수 있으며,  
+목표 금액이 달성되면 해당 상품이 제작 및 배송되는 구조로 운영됩니다.
 
-Currently, two official plugins are available:
+본 프로젝트는 React 기반의 프론트엔드로 구성되어 있으며,  
+향후 백엔드 서버와 연동하여 실제 결제 및 회원 기능을 구현할 예정입니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🛠 기술 스택
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| 구분        | 기술                             |
+|-------------|----------------------------------|
+| Frontend    | React, Vite, React Router DOM    |
+| Backend     | Node.js / Express 또는 Spring 예정 |
+| Versioning  | Git, GitHub                      |
+
+---
+
+## 📁 프로젝트 구조
+
