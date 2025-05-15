@@ -1,16 +1,17 @@
-// src/pages/Main/MainLayout.jsx
+
 
 import { Outlet } from 'react-router-dom'
 import Header from '../../container/header/Header'
 import Footer from '../../container/footer/Footer'
+import Main from '../main/Main'
 
 const MainLayout = () => {
   return (
     <div>
       <Header />
-      <main>
+      <Main>
         <Outlet />
-      </main>
+      </Main>
       <Footer />
     </div>
   )
