@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { FiMenu, FiSearch, FiUser, FiShoppingBag } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import DoppingLogo from '../../assets/Dopping.svg';
+
 
 const HeaderContainer = styled.header`
   position: fixed;
@@ -20,12 +22,12 @@ const HeaderContainer = styled.header`
   z-index: 1000;
 `;
 
-const Logo = styled.h1`
-  font-family: 'Fredoka One', cursive;
-  font-size: 24px;
-  font-weight: bold;
-  text-align: center;
+const Logo = styled.img`
+  height: 32px;
   flex: 1;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
 `;
 
 const IconGroup = styled.div`
@@ -126,7 +128,7 @@ const Header = () => {
         <MenuButton onClick={toggleSidebar}>
           <FiMenu />
         </MenuButton>
-        <Logo>Dopping</Logo>
+        <Logo src={DoppingLogo} alt="Dopping 로고" />
         <IconGroup>
           {isSearchOpen && (
             <SearchModal>
