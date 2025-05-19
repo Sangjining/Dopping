@@ -11,6 +11,7 @@ const AdminLayout = () => {
         <Outlet /> {/* ✅ 여기에 자식 컴포넌트가 렌더링됨 */}
       </main>
     </div>
+    
   );
 };
 
