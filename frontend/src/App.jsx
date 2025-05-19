@@ -9,6 +9,10 @@ import AdminProjectPage from './pages/admin/pages/AdminProjectPage';
 import AdminPaymentPage from './pages/admin/pages/AdminPaymentPage';
 import AdminQnaPage from './pages/admin/pages/AdminQnaPage';
 
+// 🔽 로그인/회원가입 페이지 추가
+import SignUpPage from './pages/auth/SignUpPage.jsx';
+import SignInPage from './pages/auth/SignInPage.jsx';
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -45,6 +49,15 @@ const router = createBrowserRouter([
         element: <AdminQnaPage />,
       },
     ],
+  },
+  // 🔽 로그인/회원가입 라우팅 추가
+  {
+    path: '/signup',
+    element: <SignUpPage />,
+  },
+  {
+    path: '/signin',
+    element: <SignInPage />,
   },
 ]);
 

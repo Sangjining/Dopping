@@ -6,7 +6,6 @@ import { FiMenu, FiSearch, FiUser, FiShoppingBag } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import DoppingLogo from '../../assets/Dopping.svg';
 
-
 const HeaderContainer = styled.header`
   position: fixed;
   top: 0;
@@ -162,6 +161,15 @@ const Header = () => {
               <li style={{ marginBottom: '16px', cursor: 'pointer' }} onClick={() => goTo('/cart')}>
                 장바구니
               </li>
+
+              {/*  내가 추가한 부분: 로그인/회원가입 링크 */}
+              <li style={{ marginBottom: '16px', cursor: 'pointer' }} onClick={() => goTo('/signin')}>
+                로그인
+              </li>
+              <li style={{ marginBottom: '16px', cursor: 'pointer' }} onClick={() => goTo('/signup')}>
+                회원가입
+              </li>
+              {/*  여기까지 */}
             </ul>
           </nav>
         </div>
@@ -174,7 +182,6 @@ const Header = () => {
               fontWeight: 'bold'
             }}
             onClick={() => alert('로그아웃 기능은 나중에 구현됩니다')}
-            // 로그아웃 기능도 나중에 설계 해야해서 일단 알림창으로 막아뒀습니다.
           >
             로그아웃
           </li>
