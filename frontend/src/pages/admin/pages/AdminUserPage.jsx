@@ -1,8 +1,25 @@
-// admin/pages/AdminUserPage.jsx
-import React from 'react';
+// ✅ pages/AdminUserPage.jsx
+
+import React, { useState } from 'react';
+import useUserStore from '../../../store/userStore';
+import UserTable from '../components/User/UserTable';
+import UserDetailModal from '../components/User/UserDetailModal';
 
 const AdminUserPage = () => {
-  return <div>유저 관리 페이지입니다.</div>;
+  const users = useUserStore((state) => state.users);
+  const [selectedUser, setSelectedUser] = useState(null);
+
+  const handleCloseModal = () => {
+    setSelectedUser(null);
+  };
+
+  return (
+    <>
+      <h2>유저 관리</h2>
+      <UserTable users={users} onShowDetail={setSelectedUser} />
+      <UserDetailModal user={selectedUser} onClose={handleCloseModal} />
+    </>
+  );
 };
 
 export default AdminUserPage;
