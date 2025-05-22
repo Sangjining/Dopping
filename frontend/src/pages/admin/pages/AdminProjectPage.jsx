@@ -1,8 +1,27 @@
-// admin/pages/AdminProjectPage.jsx
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import useFundingStore from '../../../store/fundingStore';
+import FundingTable from '../components/Funding/FundingTable';
+// import FundingDetailModal from '../components/Funding/FundingDetailModal'; // 필요시
 
 const AdminProjectPage = () => {
-  return <div>프로젝트 관리 페이지입니다.</div>;
+  const { fundings, fetchFundings } = useFundingStore();
+  const [selectedFunding, setSelectedFunding] = useState(null);
+
+  useEffect(() => {
+    fetchFundings();
+  }, []);
+
+  const handleCloseModal = () => {
+    setSelectedFunding(null);
+  };
+
+  return (
+    <>
+      <h2>펀딩 관리</h2>
+      <FundingTable fundings={fundings} onShowDetail={setSelectedFunding} />
+      {/* <FundingDetailModal funding={selectedFunding} onClose={handleCloseModal} /> */}
+    </>
+  );
 };
 
 export default AdminProjectPage;

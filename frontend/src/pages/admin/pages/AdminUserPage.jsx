@@ -1,13 +1,15 @@
-// ✅ pages/AdminUserPage.jsx
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import useUserStore from '../../../store/userStore';
 import UserTable from '../components/User/UserTable';
 import UserDetailModal from '../components/User/UserDetailModal';
 
 const AdminUserPage = () => {
-  const users = useUserStore((state) => state.users);
+  const { users, fetchUsers } = useUserStore();
   const [selectedUser, setSelectedUser] = useState(null);
+
+  useEffect(() => {
+    fetchUsers(); // ⬅️ 반드시 있어야 함!!
+  }, []);
 
   const handleCloseModal = () => {
     setSelectedUser(null);

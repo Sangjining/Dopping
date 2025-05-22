@@ -1,0 +1,32 @@
+[
+  {
+    "fundingId": 1,
+    "title": "제로웨이스트 키트",
+    "creator": "greenmaker",
+    "status": "대기중",
+    "goalAmount": 5000000,
+    "currentAmount": 1250000,
+    "startDate": "2025-05-01",
+    "endDate": "2025-06-01"
+  },
+  {
+    "fundingId": 2,
+    "title": "친환경 텀블러",
+    "creator": "ecostyle",
+    "status": "승인됨",
+    "goalAmount": 3000000,
+    "currentAmount": 3100000,
+    "startDate": "2025-04-10",
+    "endDate": "2025-05-10"
+  },
+  {
+    "fundingId": 3,
+    "title": "업사이클링 가방",
+    "creator": "rebag",
+    "status": "거절됨",
+    "goalAmount": 7000000,
+    "currentAmount": 500000,
+    "startDate": "2025-05-15",
+    "endDate": "2025-06-30"
+  }
+]
