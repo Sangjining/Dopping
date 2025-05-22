@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import axios from 'axios';
+import { USER_STATUS } from '../constants/userStatus';
 
 const useUserStore = create((set) => ({
   users: [],
@@ -21,7 +22,10 @@ const useUserStore = create((set) => ({
         user.id === id
           ? {
               ...user,
-              status: user.status === 'active' ? 'suspended' : 'active',
+              status:
+                user.status === USER_STATUS.ACTIVE.code
+                  ? USER_STATUS.SUSPENDED.code
+                  : USER_STATUS.ACTIVE.code,
             }
           : user
       ),

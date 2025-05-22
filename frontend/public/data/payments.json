@@ -1,0 +1,112 @@
+[
+  {
+    "paymentId": 1,
+    "userId": "user01",
+    "nickname": "홍길동",
+    "bank": "국민은행",
+    "accountNumber": "123456-78-901234",
+    "amount": 30000,
+    "method": "무통장입금",
+    "status": "paid",
+    "createdAt": "2024-05-20"
+  },
+  {
+    "paymentId": 2,
+    "userId": "user02",
+    "nickname": "김영희",
+    "bank": "카카오뱅크",
+    "accountNumber": "3333-12-3456789",
+    "amount": 45000,
+    "method": "카카오페이",
+    "status": "refund_requested",
+    "createdAt": "2024-05-21"
+  },
+  {
+    "paymentId": 3,
+    "userId": "user03",
+    "nickname": "이민수",
+    "bank": "신한은행",
+    "accountNumber": "110-123-456789",
+    "amount": 15000,
+    "method": "카드결제",
+    "status": "failed",
+    "createdAt": "2024-05-22"
+  },
+  {
+    "paymentId": 4,
+    "userId": "user04",
+    "nickname": "박소영",
+    "bank": "하나은행",
+    "accountNumber": "111-2222-333333",
+    "amount": 60000,
+    "method": "카드결제",
+    "status": "paid",
+    "createdAt": "2024-05-22"
+  },
+  {
+    "paymentId": 5,
+    "userId": "user05",
+    "nickname": "최준호",
+    "bank": "기업은행",
+    "accountNumber": "055-123-456789",
+    "amount": 20000,
+    "method": "무통장입금",
+    "status": "refund_requested",
+    "createdAt": "2024-05-23"
+  },
+  {
+    "paymentId": 6,
+    "userId": "user06",
+    "nickname": "정은지",
+    "bank": "농협",
+    "accountNumber": "301-1234-5678-91",
+    "amount": 50000,
+    "method": "카카오페이",
+    "status": "paid",
+    "createdAt": "2024-05-23"
+  },
+  {
+    "paymentId": 7,
+    "userId": "user07",
+    "nickname": "한지민",
+    "bank": "우체국",
+    "accountNumber": "700012-34-56789",
+    "amount": 18000,
+    "method": "카드결제",
+    "status": "failed",
+    "createdAt": "2024-05-24"
+  },
+  {
+    "paymentId": 8,
+    "userId": "user08",
+    "nickname": "오세훈",
+    "bank": "케이뱅크",
+    "accountNumber": "100-200-300000",
+    "amount": 39000,
+    "method": "무통장입금",
+    "status": "paid",
+    "createdAt": "2024-05-24"
+  },
+  {
+    "paymentId": 9,
+    "userId": "user09",
+    "nickname": "서지훈",
+    "bank": "카카오뱅크",
+    "accountNumber": "3333-45-6789012",
+    "amount": 29000,
+    "method": "카카오페이",
+    "status": "paid",
+    "createdAt": "2024-05-25"
+  },
+  {
+    "paymentId": 10,
+    "userId": "user10",
+    "nickname": "강다혜",
+    "bank": "신한은행",
+    "accountNumber": "110-999-888888",
+    "amount": 22000,
+    "method": "무통장입금",
+    "status": "refund_requested",
+    "createdAt": "2024-05-25"
+  }
+]

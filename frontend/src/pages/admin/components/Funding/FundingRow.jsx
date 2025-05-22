@@ -1,27 +1,48 @@
 import React from 'react';
 import useFundingStore from '../../../../store/fundingStore';
+import { FUNDING_STATUS } from '../../../../constants/fundingStatus';
+import styles from './FundingTable.module.css';
 
 const FundingRow = ({ funding, onShowDetail }) => {
-  const updateFundingStatus = useFundingStore((state) => state.updateFundingStatus);
+  const { approveFunding, rejectFunding, closeFunding } = useFundingStore();
 
   return (
-    <tr>
-      <td onClick={() => onShowDetail(funding)} style={{ cursor: 'pointer', textDecoration: 'underline' }}>
+    <tr className={styles.fundingRow}>
+      <td
+        onClick={() => onShowDetail(funding)}
+        style={{ cursor: 'pointer', textDecoration: 'underline' }}
+      >
         {funding.title}
       </td>
       <td>{funding.creator}</td>
       <td>{funding.goalAmount.toLocaleString()}원</td>
       <td>{funding.currentAmount.toLocaleString()}원</td>
-      <td>{funding.status}</td>
+      <td>{FUNDING_STATUS[funding.status.toUpperCase()]?.label || funding.status}</td>
       <td>
-        {funding.status === '대기중' && (
+        {funding.status === FUNDING_STATUS.PENDING.code && (
           <>
-            <button onClick={() => updateFundingStatus(funding.fundingId, '승인됨')}>승인</button>
-            <button style={{ marginLeft: '8px', color: 'red' }} onClick={() => updateFundingStatus(funding.fundingId, '거절됨')}>거절</button>
+            <button
+              className={`${styles.status}`}
+              onClick={() => approveFunding(funding.fundingId)}
+            >
+              승인
+            </button>
+            <button
+              className={`${styles.danger}`}
+              onClick={() => rejectFunding(funding.fundingId)}
+            >
+              거절
+            </button>
           </>
         )}
-        {funding.status === '승인됨' && (
-          <button onClick={() => updateFundingStatus(funding.fundingId, '마감됨')}>마감</button>
+
+        {funding.status === FUNDING_STATUS.APPROVED.code && (
+          <button
+            className={`${styles.danger}`}
+            onClick={() => closeFunding(funding.fundingId)}
+          >
+            마감
+          </button>
         )}
       </td>
     </tr>

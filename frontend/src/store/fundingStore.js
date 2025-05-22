@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import axios from 'axios';
+import { FUNDING_STATUS } from '../constants/fundingStatus';
 
 const useFundingStore = create((set) => ({
   fundings: [],
@@ -13,13 +14,26 @@ const useFundingStore = create((set) => ({
     }
   },
 
-  updateFundingStatus: (id, newStatus) => {
+  approveFunding: (id) =>
     set((state) => ({
       fundings: state.fundings.map((f) =>
-        f.fundingId === id ? { ...f, status: newStatus } : f
+        f.fundingId === id ? { ...f, status: FUNDING_STATUS.APPROVED.code } : f
       ),
-    }));
-  },
+    })),
+
+  rejectFunding: (id) =>
+    set((state) => ({
+      fundings: state.fundings.map((f) =>
+        f.fundingId === id ? { ...f, status: FUNDING_STATUS.REJECTED.code } : f
+      ),
+    })),
+
+  closeFunding: (id) =>
+    set((state) => ({
+      fundings: state.fundings.map((f) =>
+        f.fundingId === id ? { ...f, status: FUNDING_STATUS.CLOSED.code } : f
+      ),
+    })),
 }));
 
 export default useFundingStore;
