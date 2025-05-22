@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import FilterDropdown from '../../components/Category/FilterDropdown';
 import ProductCard from '../../components/Category/ProductCard';
+import './CategoryPage.module.css';
 
 const Products = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
