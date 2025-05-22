@@ -1,27 +1,9 @@
-.product-card {
-  border: 1px solid #ddd;
-  padding: 1rem;
-  border-radius: 10px;
-  text-align: center;
-  transition: 0.3s;
-  background-color: #fff;
+.categoryPage {
+  padding: 2rem;
 }
 
-.product-card:hover {
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-.thumbnail {
-  width: 100%;
-  height: 150px;
-  background-color: #eee;
-  margin-bottom: 1rem;
-}
-
-.product-name {
-  font-weight: bold;
-}
-
-.product-price {
-  color: #888;
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
 }

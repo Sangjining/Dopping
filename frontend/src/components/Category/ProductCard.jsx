@@ -1,12 +1,12 @@
 import React from 'react';
-// import './ProductCard.css';
+import styles from './productcard.module.css';
 
 const ProductCard = ({ product }) => {
   return (
-    <div className="product-card">
-      <div className="thumbnail" />
-      <div className="product-name">{product.name}</div>
-      <div className="product-price">{product.price}</div>
+    <div className={styles.productCard}>
+      <div className={styles.thumbnail} />
+      <div className={styles.productName}>{product.name}</div>
+      <div className={styles.productPrice}>{product.price}</div>
     </div>
   );
 };
