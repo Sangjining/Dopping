@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import MainLayout from './pages/main/MainLayout';
 import Main from './pages/main/Main';
 
+import CategoryPage from './pages/Category/CategoryPage.jsx';
+
 import AdminLayout from './pages/admin/adminLayout.jsx';
 import AdminMainPage from './pages/admin/pages/AdminMainPage';
 import AdminUserPage from './pages/admin/pages/AdminUserPage';
@@ -22,6 +24,10 @@ const router = createBrowserRouter([
         path: '/',
         element: <Main />,
       },
+      {
+        path: 'category',
+        element: <CategoryPage />,
+      }
     ],
   },
   {
