@@ -1,0 +1,82 @@
+[
+  {
+    "fundingId": 1,
+    "title": "제로웨이스트 키트",
+    "creator": "greenmaker",
+    "goalAmount": 5000000,
+    "currentAmount": 1250000,
+    "status": "pending"
+  },
+  {
+    "fundingId": 2,
+    "title": "친환경 텀블러",
+    "creator": "ecostyle",
+    "goalAmount": 3000000,
+    "currentAmount": 3100000,
+    "status": "approved"
+  },
+  {
+    "fundingId": 3,
+    "title": "업사이클링 가방",
+    "creator": "rebag",
+    "goalAmount": 7000000,
+    "currentAmount": 500000,
+    "status": "rejected"
+  },
+  {
+    "fundingId": 4,
+    "title": "태양광 랜턴",
+    "creator": "solarlife",
+    "goalAmount": 2000000,
+    "currentAmount": 1500000,
+    "status": "approved"
+  },
+  {
+    "fundingId": 5,
+    "title": "리사이클 노트북 케이스",
+    "creator": "ecooffice",
+    "goalAmount": 4000000,
+    "currentAmount": 4000000,
+    "status": "closed"
+  },
+  {
+    "fundingId": 6,
+    "title": "대나무 칫솔 세트",
+    "creator": "naturalsmile",
+    "goalAmount": 1000000,
+    "currentAmount": 850000,
+    "status": "pending"
+  },
+  {
+    "fundingId": 7,
+    "title": "에코백 디자인 프로젝트",
+    "creator": "bagtree",
+    "goalAmount": 2500000,
+    "currentAmount": 2750000,
+    "status": "approved"
+  },
+  {
+    "fundingId": 8,
+    "title": "친환경 도시락 용기",
+    "creator": "greenbento",
+    "goalAmount": 1500000,
+    "currentAmount": 900000,
+    "status": "pending"
+  },
+  {
+    "fundingId": 9,
+    "title": "재활용 아트 키트",
+    "creator": "artcycle",
+    "goalAmount": 3500000,
+    "currentAmount": 3550000,
+    "status": "closed"
+  },
+  {
+    "fundingId": 10,
+    "title": "커피찌꺼기 비누",
+    "creator": "soapbean",
+    "goalAmount": 1200000,
+    "currentAmount": 400000,
+    "status": "rejected"
+  }
+]

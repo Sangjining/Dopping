@@ -1,0 +1,47 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  min-width: 200px;
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.default {
+  color: #3b82f6; /* 기본 파란색 */
+}
+
+.green {
+  color: #16a34a;
+}
+
+.yellow {
+  color: #eab308;
+}
+
+.purple {
+  color: #9333ea;
+}

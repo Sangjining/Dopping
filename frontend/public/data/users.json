@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "userId": "user01",
+    "nickname": "홍길동",
+    "email": "hong@example.com",
+    "phone": "010-1234-5678",
+    "birth": "1995-06-15",
+    "joinedAt": "2024-03-10",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "userId": "user02",
+    "nickname": "김영희",
+    "email": "kim@example.com",
+    "phone": "010-8888-4444",
+    "birth": "1998-12-03",
+    "joinedAt": "2024-04-01",
+    "role": "user",
+    "status": "suspended"
+  },
+  {
+    "id": 3,
+    "userId": "user03",
+    "nickname": "이민수",
+    "email": "lee@example.com",
+    "phone": "010-2222-3333",
+    "birth": "1992-07-22",
+    "joinedAt": "2024-04-10",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "userId": "user04",
+    "nickname": "박소영",
+    "email": "soyoung@example.com",
+    "phone": "010-4444-5555",
+    "birth": "1996-11-05",
+    "joinedAt": "2024-04-15",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "userId": "user05",
+    "nickname": "최준호",
+    "email": "junho@example.com",
+    "phone": "010-1111-2222",
+    "birth": "1990-01-30",
+    "joinedAt": "2024-04-20",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "userId": "user06",
+    "nickname": "정은지",
+    "email": "eunji@example.com",
+    "phone": "010-6666-7777",
+    "birth": "1997-03-17",
+    "joinedAt": "2024-04-25",
+    "role": "user",
+    "status": "suspended"
+  },
+  {
+    "id": 7,
+    "userId": "user07",
+    "nickname": "한지민",
+    "email": "jimin@example.com",
+    "phone": "010-8888-9999",
+    "birth": "1994-09-12",
+    "joinedAt": "2024-05-01",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 8,
+    "userId": "user08",
+    "nickname": "오세훈",
+    "email": "sehun@example.com",
+    "phone": "010-0000-1234",
+    "birth": "1993-12-25",
+    "joinedAt": "2024-05-02",
+    "role": "user",
+    "status": "active"
+  },
+  {
+    "id": 9,
+    "userId": "user09",
+    "nickname": "서지훈",
+    "email": "jihun@example.com",
+    "phone": "010-2345-6789",
+    "birth": "1991-08-08",
+    "joinedAt": "2024-05-03",
+    "role": "user",
+    "status": "suspended"
+  },
+  {
+    "id": 10,
+    "userId": "user10",
+    "nickname": "강다혜",
+    "email": "dahye@example.com",
+    "phone": "010-9876-5432",
+    "birth": "1999-06-30",
+    "joinedAt": "2024-05-04",
+    "role": "user",
+    "status": "active"
+  }
+]
