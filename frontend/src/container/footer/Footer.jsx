@@ -2,6 +2,8 @@ import React from 'react';
 import styled from 'styled-components';
 import FooterLogo from '../../assets/FooterLogo.svg'; // 경로는 프로젝트 구조에 맞게 수정하세요
 
+
+
 const FooterContainer = styled.footer`
   width: 100%;
   height: 120px;

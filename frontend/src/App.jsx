@@ -14,7 +14,8 @@ import AdminQnaPage from './pages/admin/pages/AdminQnaPage';
 // 🔽 로그인/회원가입 페이지 추가
 import SignUpPage from './pages/auth/SignUpPage.jsx';
 import SignInPage from './pages/auth/SignInPage.jsx';
-
+// 장바구니 페이지
+import Cart from './pages/cart/Cart.jsx'; 
 const router = createBrowserRouter([
   {
     path: '/',
@@ -65,6 +66,11 @@ const router = createBrowserRouter([
     path: '/signin',
     element: <SignInPage />,
   },
+  // 장바구니 라우팅 추가
+  {
+    path: '/cart',
+    element: <Cart />,
+  }
 ]);
 
 function App() {

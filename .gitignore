@@ -22,3 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+src/pages/main/Main.jsx
+src/pages/main/Main.jsx
