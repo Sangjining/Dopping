@@ -1,10 +1,12 @@
  import React from 'react';
 import styled from 'styled-components';
+import BannerSlider from '../main/BannerSlider'; 
 
 const Main = () => {
   return (
     <MainWrapper>
-      <Banner />
+      <BannerSlider />
+
       <SearchSection>
         <SearchInput type="text" placeholder="상품을 검색해보세요" />
         <SearchButton>검색</SearchButton>
@@ -40,8 +42,12 @@ const Main = () => {
       <ProductPrice>₩26,000</ProductPrice>
     </ProductCard>
   </ProductGrid>
-
+  
       <DummyContent /> {/* ✅ 스크롤 테스트용 더미 콘텐츠 */}
+      
+      <InfoSection>
+  ⓒ 2025 Dopping. All rights reserved.
+</InfoSection>
     </MainWrapper>
   );
 };
@@ -53,7 +59,7 @@ export default Main;
 const products = [
   {
     image: 'https://spao.com/web/product/big/202403/7ad7ffbfb05c3e95c9e9d8b1e2c1788c.jpg',
-    name: '베이직 반팔 티셔츠',
+    name: '베이직 반팔 티',
     price: 12900,
   },
   {
@@ -63,7 +69,7 @@ const products = [
   },
   {
     image: 'https://spao.com/web/product/big/202404/b927cb918cb62cf4ec678ed98159a548.jpg',
-    name: '코튼 와이드 팬츠',
+    name: '루즈핏 반팔 티',
     price: 29900,
   },
   {
@@ -73,12 +79,12 @@ const products = [
   },
   {
     image: 'https://spao.com/web/product/big/202404/419bde53d4a5144b1f0eec93315e47ef.jpg',
-    name: '화이트 반팔 티셔츠츠',
+    name: '화이트 반팔 티',
     price: 34900,
   },
   {
     image: 'https://spao.com/web/product/big/202404/419bde53d4a5144b1f0eec93315e47ef.jpg',
-    name: '카키 조커 팬츠',
+    name: '린넨 오버핏 반팔 티',
     price: 34900,
   }
 ];
@@ -141,13 +147,13 @@ const ProductGrid = styled.div`
   gap: 1rem;
   padding: 0 2rem 4rem;
   width: 100%;
-  max-width: 1900px;
+  max-width: 1950px;
 `;
 
 const ProductCard = styled.div`
   background-color: #f9f9f9;
   border-radius: 12px;
-  padding: 1rem;
+  padding: 8rem;
   text-align: center;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
 `;
@@ -170,7 +176,16 @@ const ProductPrice = styled.p`
   color: #444;
 `;
 
+const InfoSection = styled.div`
+  width: 100%;
+  padding: 2rem;
+  text-align: center;
+  background-color: #eaeaea;
+  color: #555;
+  font-size: 0.9rem;
+`;
+
 const DummyContent = styled.div`
-  height: 3000px;
+  height: 700px;
   background-color: #f9f9f9;
 `;

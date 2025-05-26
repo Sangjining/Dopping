@@ -76,8 +76,9 @@ const Header = () => {
         <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
         <li className={styles.menuItem} onClick={() => goTo('/signin')}>로그인</li>
         <li className={styles.menuItem} onClick={() => goTo('/signup')}>회원가입</li>
-        <li className={styles.menuItem} onClick={() => goTo('/category')}>상상의</li>
-        <li className={styles.menuItem} onClick={() => goTo('/category')}>하의</li>
+        <li className={styles.menuItem} onClick={() => goTo('/group purchase')}>공동구매</li>
+        <li className={styles.menuItem} onClick={() => goTo('/best')}>BEST</li>
+        <li className={styles.menuItem} onClick={() => goTo('/top')}>TOP</li>
       </ul>
     </nav>
   </div>
