@@ -23,6 +23,11 @@ const SidebarLayout = () => {
           문의 관리
         </NavLink>
       </nav>
+      <div className={styles.bottomLink}>
+        <NavLink to="/" className={({ isActive }) => isActive ? styles.active : ''}>
+          🏠 홈으로 돌아가기
+        </NavLink>
+      </div>
     </aside>
   );
 };
