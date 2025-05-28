@@ -1,4 +1,4 @@
- import React from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import BannerSlider from '../main/BannerSlider'; 
 
@@ -27,21 +27,32 @@ const Main = () => {
   <SectionTitle>✨ Dopping Pick</SectionTitle>
   <ProductGrid>
     <ProductCard>
-      <ProductImage src="https://example.com/pick1.jpg" />
-      <ProductName>도핑픽 1</ProductName>
-      <ProductPrice>₩29,000</ProductPrice>
+      <ProductImage src="https://www.spao.com/web/product/medium/202501/509ea97dae9251c75a8eba9e8df02f1f.jpg" />
+      <ProductName>NO.1: 레귤러핏 반팔티</ProductName>
+      <ProductPrice>₩15,900</ProductPrice>
     </ProductCard>
     <ProductCard>
-      <ProductImage src="https://example.com/pick2.jpg" />
-      <ProductName>도핑픽 2</ProductName>
-      <ProductPrice>₩31,000</ProductPrice>
+      <ProductImage src="https://www.spao.com/web/product/medium/202503/6542244ae366a4101fae3e2365de3603.jpg" />
+      <ProductName>NO.2:NEWPORK 민소매</ProductName>
+      <ProductPrice>₩15,920</ProductPrice>
     </ProductCard>
     <ProductCard>
-      <ProductImage src="https://example.com/pick3.jpg" />
-      <ProductName>도핑픽 3</ProductName>
-      <ProductPrice>₩26,000</ProductPrice>
+      <ProductImage src="https://www.spao.com/web/product/medium/202504/b8eb34283276dcbb32f325eeb032010d.jpg" />
+      <ProductName>NO.3:스프라이프 반팔티</ProductName>
+      <ProductPrice>₩20,720</ProductPrice>
+    </ProductCard>
+    <ProductCard>
+      <ProductImage src="https://www.spao.com/web/product/medium/202504/cc39333185d142fb255675ecf7defad8.jpg" />
+      <ProductName>NO.4:세미 크롭 루즈핏 반팔티</ProductName>
+      <ProductPrice>₩17,900</ProductPrice>
+    </ProductCard>
+        <ProductCard>
+      <ProductImage src="https://www.spao.com/web/product/medium/202503/43c045d12309d8cdcebac3f2c39af221.jpg" />
+      <ProductName>NO.5:래글런 셔링 크롭 반팔티</ProductName>
+      <ProductPrice>₩20,720</ProductPrice>
     </ProductCard>
   </ProductGrid>
+  
   
       <DummyContent /> {/* ✅ 스크롤 테스트용 더미 콘텐츠 */}
       
@@ -58,34 +69,34 @@ export default Main;
 
 const products = [
   {
-    image: 'https://spao.com/web/product/big/202403/7ad7ffbfb05c3e95c9e9d8b1e2c1788c.jpg',
-    name: '베이직 반팔 티',
-    price: 12900,
+    image: 'https://www.spao.com/web/product/small/202504/eb781f20301ae6ab7961f58a9afc79d0.jpg',
+    name: '세미 크롭 슬림 반팔티',
+    price: 17910,
   },
   {
-    image: 'https://spao.com/web/product/big/202403/113601ac5ad6f1968f1e014f37e479cc.jpg',
-    name: '오버핏 맨투맨',
-    price: 19900,
+    image: 'https://www.spao.com/web/product/small/202504/0bd895864dcbf38c02425864e9291c57.jpg',
+    name: '썸머 카디건',
+    price: 20930,
   },
   {
-    image: 'https://spao.com/web/product/big/202404/b927cb918cb62cf4ec678ed98159a548.jpg',
+    image: 'https://www.spao.com/web/product/small/202504/ca0c87c57a82f3844056e78dd1cd6bcd.jpg',
     name: '루즈핏 반팔 티',
+    price:19900,
+  },
+  {
+    image: 'https://www.spao.com/web/product/small/202504/1cd5551f16c2198088dcf697ff2ed4a4.jpg',
+    name: '린넨 오버핏 반팔 셔츠',
+    price: 27930,
+  },
+  {
+    image: 'https://www.spao.com/web/product/small/202504/7602b61ee1df77ade6ab7b36b45bd623.jpg',
+    name: '폴로 칼라 반팔티',
     price: 29900,
   },
   {
-    image: 'https://spao.com/web/product/big/202404/419bde53d4a5144b1f0eec93315e47ef.jpg',
-    name: '후드 집업',
-    price: 34900,
-  },
-  {
-    image: 'https://spao.com/web/product/big/202404/419bde53d4a5144b1f0eec93315e47ef.jpg',
-    name: '화이트 반팔 티',
-    price: 34900,
-  },
-  {
-    image: 'https://spao.com/web/product/big/202404/419bde53d4a5144b1f0eec93315e47ef.jpg',
-    name: '린넨 오버핏 반팔 티',
-    price: 34900,
+    image: 'https://www.spao.com/web/product/small/202504/626c6e7d4c9e3323fb97e542663661ff.jpg',
+    name: '옥스포드 오비핏 반팔 셔츠',
+    price: 251300,
   }
 ];
 
@@ -153,14 +164,14 @@ const ProductGrid = styled.div`
 const ProductCard = styled.div`
   background-color: #f9f9f9;
   border-radius: 12px;
-  padding: 8rem;
+  padding: 0.5rem;
   text-align: center;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
 `;
 
 const ProductImage = styled.img`
   width: 100%;
-  height: auto;
+  height: 9800;
   border-radius: 8px;
 `;
 
