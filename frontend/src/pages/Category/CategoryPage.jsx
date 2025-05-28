@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import FilterDropdown from '../../Component/Category/FilterDropdown';
-import ProductCard from '../../component/Category/ProductCard';
+import ProductCard from '../../Component/Category/ProductCard';
 import './CategoryPage.module.css';
 
-const Products = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  name: `제품 ${i + 1}`,
-  price: (i + 1) * 10000,
-  color: i % 2 === 0 ? 'red' : 'blue',
-  height: i % 3 === 0 ? '150 이하' : '155-160',
-  weight: i % 2 === 0 ? '50-60' : '40-50',
-}));
 
 const CategoryPage = () => {
+
+  const Products = Array.from({ length: 12 }, (_, i) => ({
+    id: i + 1,
+    name: `제품 ${i + 1}`,
+    price: (i + 1) * 10000,
+    color: i % 2 === 0 ? 'red' : 'blue',
+    height: i % 3 === 0 ? '150 이하' : '155-160',
+    weight: i % 2 === 0 ? '50-60' : '40-50',
+  }));
+
   const [filters, setFilters] = useState({
     height: '',
     weight: '',

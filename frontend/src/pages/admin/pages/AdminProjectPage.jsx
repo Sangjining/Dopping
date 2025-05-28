@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import useFundingStore from '../../../store/fundingStore';
 import FundingTable from '../components/Funding/FundingTable';
-// import FundingDetailModal from '../components/Funding/FundingDetailModal'; // 필요시
 
 const AdminProjectPage = () => {
   const { fundings, fetchFundings } = useFundingStore();
