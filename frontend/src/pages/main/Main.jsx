@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import BannerSlider from '../main/BannerSlider'; 
+import { Link } from 'react-router-dom';
 
 const Main = () => {
   return (
@@ -15,11 +16,17 @@ const Main = () => {
       <SectionTitle>🔥 상품 베스트</SectionTitle>
       <ProductGrid>
         {products.map((product, index) => (
+          <Link
+    key={index}
+    to={`/product/${product.id}`}
+    style={{ textDecoration: 'none', color: 'inherit' }}
+  >
           <ProductCard key={index}>
             <ProductImage src={product.image} alt={product.name} />
             <ProductName>{product.name}</ProductName>
             <ProductPrice>{product.price.toLocaleString()}원</ProductPrice>
           </ProductCard>
+          </Link>
         ))}
       </ProductGrid>
 
@@ -69,34 +76,40 @@ export default Main;
 
 const products = [
   {
+    id:1,
     image: 'https://www.spao.com/web/product/small/202504/eb781f20301ae6ab7961f58a9afc79d0.jpg',
     name: '세미 크롭 슬림 반팔티',
     price: 17910,
   },
   {
+    id:2,
     image: 'https://www.spao.com/web/product/small/202504/0bd895864dcbf38c02425864e9291c57.jpg',
     name: '썸머 카디건',
     price: 20930,
   },
   {
+    id:3,
     image: 'https://www.spao.com/web/product/small/202504/ca0c87c57a82f3844056e78dd1cd6bcd.jpg',
     name: '루즈핏 반팔 티',
     price:19900,
   },
   {
+    id:4,
     image: 'https://www.spao.com/web/product/small/202504/1cd5551f16c2198088dcf697ff2ed4a4.jpg',
     name: '린넨 오버핏 반팔 셔츠',
     price: 27930,
   },
   {
+    id:5,
     image: 'https://www.spao.com/web/product/small/202504/7602b61ee1df77ade6ab7b36b45bd623.jpg',
     name: '폴로 칼라 반팔티',
     price: 29900,
   },
   {
+    id:6,
     image: 'https://www.spao.com/web/product/small/202504/626c6e7d4c9e3323fb97e542663661ff.jpg',
     name: '옥스포드 오비핏 반팔 셔츠',
-    price: 251300,
+    price: 25130,
   }
 ];
 

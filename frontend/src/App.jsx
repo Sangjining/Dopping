@@ -1,7 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import MainLayout from './pages/main/MainLayout';
 import Main from './pages/main/Main';
-
+import ProductDetailPage from './pages/Category/ProductDetailPage';
 import CategoryPage from './pages/Category/CategoryPage.jsx';
 
 import AdminLayout from './pages/admin/adminLayout.jsx';
@@ -24,6 +24,10 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Main />,
+      },
+      {
+        path: 'product/:id', // 상품 상세페이지 라우트 추가
+        element: <ProductDetailPage />,
       },
       {
         path: 'category',

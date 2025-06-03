@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import { FiMenu, FiSearch, FiUser, FiShoppingBag } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import DoppingLogo from '../../assets/Dopping.svg';
+import styles from './Header.module.css'
 
 
 const HeaderContainer = styled.header`
@@ -180,6 +181,31 @@ const Header = () => {
           </li>
         </div>
       </Sidebar>
+<div className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ''}`}>
+  <div>
+    <h2 className={styles.menuTitle}>메뉴</h2>
+    <nav>
+      <ul className={styles.menuList}>
+        <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
+        <li className={styles.menuItem} onClick={() => goTo('/mypage')}>내 정보</li>
+        <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
+        <li className={styles.menuItem} onClick={() => goTo('/signin')}>로그인</li>
+        <li className={styles.menuItem} onClick={() => goTo('/signup')}>회원가입</li>
+        <li className={styles.menuItem} onClick={() => goTo('/group purchase')}>공동구매</li>
+        <li className={styles.menuItem} onClick={() => goTo('/best')}>BEST</li>
+        <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>
+      </ul>
+    </nav>
+  </div>
+  <div>
+    <button
+      className={styles.logoutButton}
+      onClick={() => alert('로그아웃 기능은 나중에 구현됩니다')}
+    >
+      로그아웃
+    </button>
+  </div>
+</div>
 
       <Overlay isOpen={isSidebarOpen} onClick={closeSidebar} />
     </>
