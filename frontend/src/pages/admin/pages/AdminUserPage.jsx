@@ -8,7 +8,7 @@ const AdminUserPage = () => {
   const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
-    fetchUsers(); // ⬅️ 반드시 있어야 함!!
+    fetchUsers();
   }, []);
 
   const handleCloseModal = () => {

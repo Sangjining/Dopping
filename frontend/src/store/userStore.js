@@ -4,6 +4,11 @@ import { USER_STATUS } from '../constants/userStatus';
 const useUserStore = create((set, get) => ({
   users: JSON.parse(localStorage.getItem('users')) || [],
 
+  fetchUsers: () => {
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    set({ users });
+  },
+
   // 회원가입
   signUp: (newUser) => {
     const { users } = get();
@@ -38,5 +43,6 @@ const useUserStore = create((set, get) => ({
     localStorage.removeItem('currentUser');
   },
 }));
+
 
 export default useUserStore;
