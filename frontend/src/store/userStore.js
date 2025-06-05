@@ -1,41 +1,42 @@
 import { create } from 'zustand';
-import axios from 'axios';
 import { USER_STATUS } from '../constants/userStatus';
 
-const useUserStore = create((set) => ({
-  users: [],
+const useUserStore = create((set, get) => ({
+  users: JSON.parse(localStorage.getItem('users')) || [],
 
-  // 유저 데이터 불러오기
-  fetchUsers: async () => {
-    try {
-      const response = await axios.get('/data/users.json');
-      set({ users: response.data });
-    } catch (error) {
-      console.error('유저 데이터 로딩 실패:', error);
+  // 회원가입
+  signUp: (newUser) => {
+    const { users } = get();
+    const exists = users.some((user) => user.id === newUser.id);
+    if (exists) {
+      return { success: false, message: '이미 존재하는 아이디입니다.' };
     }
+    const updatedUsers = [...users, { ...newUser, status: USER_STATUS.ACTIVE.code }];
+    localStorage.setItem('users', JSON.stringify(updatedUsers));
+    set({ users: updatedUsers });
+    return { success: true };
   },
 
-  // 유저 상태 토글
-  toggleUserStatus: (id) =>
-    set((state) => ({
-      users: state.users.map((user) =>
-        user.id === id
-          ? {
-              ...user,
-              status:
-                user.status === USER_STATUS.ACTIVE.code
-                  ? USER_STATUS.SUSPENDED.code
-                  : USER_STATUS.ACTIVE.code,
-            }
-          : user
-      ),
-    })),
+  // 로그인
+  signIn: ({ id, password }) => {
+    const { users } = get();
+    const user = users.find((u) => u.id === id && u.password === password);
+    if (user) {
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      return { success: true, user };
+    }
+    return { success: false, message: '아이디 또는 비밀번호가 올바르지 않습니다.' };
+  },
 
-  // 유저 삭제
-  deleteUser: (id) =>
-    set((state) => ({
-      users: state.users.filter((user) => user.id !== id),
-    })),
+  // 현재 로그인된 유저 가져오기
+  getCurrentUser: () => {
+    return JSON.parse(localStorage.getItem('currentUser'));
+  },
+
+  // 로그아웃
+  signOut: () => {
+    localStorage.removeItem('currentUser');
+  },
 }));
 
 export default useUserStore;

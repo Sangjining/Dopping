@@ -1,21 +1,22 @@
 import React, { useState } from 'react';
-import Header from '../../container/header/Header'; // 헤더 컴포넌트 가져오기
-import DoppingLogo from '../../assets/Dopping.svg'; // 도핑 로고
+import DoppingLogo from '../../assets/Dopping.svg';
+import useUserStore from '../../store/userStore';
+import { useNavigate } from 'react-router-dom';
 
 const SignUpPage = () => {
   const [formData, setFormData] = useState({
-    id: '', // 아이디
-    password: '', // 비밀번호
-    confirmPassword: '', // 비밀번호 확인
-    username: '', // 사용자 이름
+    id: '',
+    password: '',
+    confirmPassword: '',
+    username: '',
   });
+
+  const { signUp } = useUserStore();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = (e) => {
@@ -24,24 +25,32 @@ const SignUpPage = () => {
       alert('비밀번호가 일치하지 않습니다.');
       return;
     }
-    console.log('회원가입 데이터:', formData);
-    // 여기서 실제 API를 호출하여 회원가입 처리를 해야 합니다.
+
+    const result = signUp({
+      id: formData.id,
+      password: formData.password,
+      username: formData.username,
+    });
+
+    if (!result.success) {
+      alert(result.message);
+      return;
+    }
+
+    alert('회원가입 완료! 로그인해주세요.');
+    navigate('/signin');
   };
 
   const handleCheckId = () => {
-    alert('아이디 중복 확인!'); // 중복 확인 로직 추가 필요
+    alert('아이디 중복 확인 기능은 회원가입 시 자동 처리됩니다.');
   };
 
   return (
     <div style={styles.container}>
-      <Header /> {/* 헤더 컴포넌트 추가 */}
-
       <div style={styles.formContainer}>
-        <img src={DoppingLogo} alt="Dopping 로고" style={styles.logo} /> {/* 로고 추가 */}
-
-        <h2 style={styles.title}>회원가입</h2> {/* 제목을 오른쪽 정렬로 배치 */}
+        <img src={DoppingLogo} alt="Dopping 로고" style={styles.logo} />
+        <h2 style={styles.title}>회원가입</h2>
         <form onSubmit={handleSubmit} style={styles.form}>
-          {/* 아이디 입력창과 중복확인 버튼을 하나의 컨테이너로 묶기 */}
           <div style={styles.inputGroup}>
             <input
               type="text"
@@ -49,7 +58,7 @@ const SignUpPage = () => {
               placeholder="아이디"
               value={formData.id}
               onChange={handleChange}
-              style={styles.inputId}  // 아이디 입력창만 다른 크기
+              style={styles.inputId}
             />
             <button type="button" onClick={handleCheckId} style={styles.checkButton}>중복 확인</button>
           </div>
@@ -59,7 +68,7 @@ const SignUpPage = () => {
             placeholder="비밀번호"
             value={formData.password}
             onChange={handleChange}
-            style={styles.input}  // 비밀번호 입력창
+            style={styles.input}
           />
           <input
             type="password"
@@ -67,7 +76,7 @@ const SignUpPage = () => {
             placeholder="비밀번호 확인"
             value={formData.confirmPassword}
             onChange={handleChange}
-            style={styles.input}  // 비밀번호 확인 입력창
+            style={styles.input}
           />
           <input
             type="text"
@@ -75,7 +84,7 @@ const SignUpPage = () => {
             placeholder="사용자 이름"
             value={formData.username}
             onChange={handleChange}
-            style={styles.input}  // 사용자 이름 입력창
+            style={styles.input}
           />
           <button type="submit" style={styles.button}>회원가입</button>
         </form>
@@ -83,7 +92,6 @@ const SignUpPage = () => {
     </div>
   );
 };
-
 
 const styles = {
   container: {
@@ -103,17 +111,17 @@ const styles = {
   },
   logo: {
     display: 'block',
-    marginBottom: '20px', 
-    width: '150px', 
+    marginBottom: '20px',
+    width: '150px',
     height: 'auto',
-    textAlign: 'center', 
+    textAlign: 'center',
   },
   title: {
-    textAlign: 'right', 
-    fontSize: '18px', 
+    textAlign: 'right',
+    fontSize: '18px',
     marginBottom: '20px',
-    color: '#333', 
-    marginRight: '10px', 
+    color: '#333',
+    marginRight: '10px',
   },
   form: {
     display: 'flex',
@@ -124,15 +132,15 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     width: '100%',
-    gap: '10px', 
+    gap: '10px',
   },
   inputId: {
     padding: '12px',
     fontSize: '16px',
     borderRadius: '10px',
     border: '1px solid #ddd',
-    width: '70%', 
-    height: '45px', 
+    width: '70%',
+    height: '45px',
     boxSizing: 'border-box',
   },
   input: {
@@ -140,8 +148,8 @@ const styles = {
     fontSize: '16px',
     borderRadius: '10px',
     border: '1px solid #ddd',
-    width: '100%', 
-    height: '45px', 
+    width: '100%',
+    height: '45px',
     boxSizing: 'border-box',
   },
   checkButton: {
@@ -152,8 +160,8 @@ const styles = {
     border: 'none',
     borderRadius: '10px',
     cursor: 'pointer',
-    width: '30%', 
-    height: '45px', 
+    width: '30%',
+    height: '45px',
     boxSizing: 'border-box',
     display: 'flex',
     justifyContent: 'center',
@@ -167,14 +175,15 @@ const styles = {
     border: 'none',
     borderRadius: '10px',
     cursor: 'pointer',
-    width: '100%', 
-    height: '45px', 
+    width: '100%',
+    height: '45px',
     boxSizing: 'border-box',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    transition: 'background-color 0.3s', 
+    transition: 'background-color 0.3s',
   },
 };
 
 export default SignUpPage;
+

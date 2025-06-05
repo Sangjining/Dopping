@@ -1,28 +1,29 @@
 import React, { useState } from 'react';
-import Header from '../../container/header/Header';
-import Footer from '../../container/footer/Footer';
 import DoppingLogo from '../../assets/Dopping.svg';
-import { useNavigate } from 'react-router-dom'; 
+import { useNavigate } from 'react-router-dom';
+import useUserStore from '../../store/userStore';
 
 const SignInPage = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    id: '',
-    password: ''
-  });
+  const [formData, setFormData] = useState({ id: '', password: '' });
+  const { signIn } = useUserStore();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('로그인 데이터:', formData);
-    // TODO: 로그인 API 호출 예정
+    const result = signIn(formData);
+
+    if (!result.success) {
+      alert(result.message);
+      return;
+    }
+
+    alert(`환영합니다, ${result.user.username}님!`);
+    navigate('/');
   };
 
   const goToSignUp = () => {
@@ -31,15 +32,9 @@ const SignInPage = () => {
 
   return (
     <div style={styles.container}>
-      <Header />
-
       <div style={styles.formContainer}>
         <div style={styles.titleRow}>
-          <img
-            src={DoppingLogo}
-            alt="도핑 로고"
-            style={styles.logo}
-          />
+          <img src={DoppingLogo} alt="도핑 로고" style={styles.logo} />
           <h2 style={styles.title}>로그인</h2>
         </div>
 
@@ -70,8 +65,6 @@ const SignInPage = () => {
           </button>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 };
@@ -140,9 +133,9 @@ const styles = {
   },
   signupSection: {
     display: 'flex',
-    justifyContent: 'center', // 텍스트와 버튼을 수평으로 정렬
-    alignItems: 'center', // 세로로 정렬
-    gap: '24px', // 텍스트와 버튼 간의 간격을 12px로 조정
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: '24px',
     marginTop: '10px',
     paddingTop: '10px',
   },
@@ -153,7 +146,7 @@ const styles = {
     margin: 0,
   },
   signupButton: {
-    fontSize: '15px', // 폰트 크기 증가
+    fontSize: '15px',
     color: '#333',
     background: 'none',
     border: 'none',
