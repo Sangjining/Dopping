@@ -1,6 +1,5 @@
 import React from 'react';
 
-
 const FilterDropdown = ({ filters, setFilters }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,8 +26,8 @@ const FilterDropdown = ({ filters, setFilters }) => {
       </select>
       <select name="sort" value={filters.sort} onChange={handleChange}>
         <option value="popular">인기순</option>
-        <option value="price">가격순</option>
-        <option value="new">최신순</option>
+        <option value="lowPrice">가격 낮은순</option>
+        <option value="highPrice">가격 높은순</option>
       </select>
     </div>
   );
