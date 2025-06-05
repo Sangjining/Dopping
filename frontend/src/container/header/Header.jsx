@@ -5,7 +5,6 @@ import { FiMenu, FiSearch, FiUser, FiShoppingBag } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import DoppingLogo from '../../assets/Dopping.svg';
 import styles from './Header.module.css'
-import styles from './Header.module.css';
 
 const Header = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
