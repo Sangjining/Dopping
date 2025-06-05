@@ -1,12 +1,16 @@
 [
   {
-    "id": "test123",
-    "password": "pass123",
-    "username": "테스터"
-  },
-  {
     "id": "admin",
     "password": "adminpass",
-    "username": "관리자"
+    "username": "관리자",
+    "role": "admin",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "test123",
+    "password": "pass123",
+    "username": "테스터",
+    "role": "user",
+    "status": "ACTIVE"
   }
 ]

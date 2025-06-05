@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import DoppingLogo from '../../assets/Dopping.svg';
 import { useNavigate } from 'react-router-dom';
 import useUserStore from '../../store/userStore';
 
 const SignInPage = () => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({ id: '', password: '' });
-  const { signIn } = useUserStore();
+  const { signIn, fetchUsers } = useUserStore();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -16,14 +20,16 @@ const SignInPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const result = signIn(formData);
-
     if (!result.success) {
       alert(result.message);
       return;
     }
-
     alert(`환영합니다, ${result.user.username}님!`);
-    navigate('/');
+    if (result.user.role === 'admin') {
+      navigate('/admin');
+    } else {
+      navigate('/mypage');
+    }
   };
 
   const goToSignUp = () => {
@@ -31,21 +37,20 @@ const SignInPage = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.formContainer}>
-        <div style={styles.titleRow}>
-          <img src={DoppingLogo} alt="도핑 로고" style={styles.logo} />
-          <h2 style={styles.title}>로그인</h2>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+      <div style={{ width: 360, padding: 24 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <img src={DoppingLogo} alt="도핑 로고" style={{ width: 150, marginBottom: 24 }} />
+          <h2 style={{ textAlign: 'center', fontSize: '1.2rem' }}>로그인</h2>
         </div>
-
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <input
             type="text"
             name="id"
             placeholder="아이디"
             value={formData.id}
             onChange={handleChange}
-            style={styles.input}
+            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
           />
           <input
             type="password"
@@ -53,107 +58,39 @@ const SignInPage = () => {
             placeholder="비밀번호"
             value={formData.password}
             onChange={handleChange}
-            style={styles.input}
+            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
           />
-          <button type="submit" style={styles.button}>로그인</button>
-        </form>
-
-        <div style={styles.signupSection}>
-          <p style={styles.notMemberText}>회원이 아니신가요?</p>
-          <button onClick={goToSignUp} style={styles.signupButton}>
-            회원가입하러 가기 &gt;
+          <button
+            type="submit"
+            style={{
+              padding: 12,
+              fontSize: '1.2rem',
+              background: 'black',
+              color: 'white',
+              border: 'none',
+              borderRadius: 5,
+            }}
+          >
+            로그인
           </button>
-        </div>
+        </form>
+        <button
+  onClick={goToSignUp}
+  style={{
+    marginTop: 12,
+    background: 'transparent',
+    border: 'none',
+    color: '#888',          // ✅ 회색
+    opacity: 0.8,           // ✅ 흐릿하게
+    cursor: 'pointer',
+    fontSize: '1rem',
+  }}
+>
+  아이디가 없으신가요?
+</button>
       </div>
     </div>
   );
-};
-
-const styles = {
-  container: {
-    display: 'flex',
-    flexDirection: 'column',
-    minHeight: '100vh',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: '60px',
-    paddingBottom: '120px',
-    boxSizing: 'border-box',
-  },
-  formContainer: {
-    width: '100%',
-    maxWidth: '400px',
-    padding: '0 20px',
-    backgroundColor: 'transparent',
-    boxShadow: 'none',
-  },
-  titleRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '30px',
-    marginTop: '-20px',
-    width: '100%',
-  },
-  title: {
-    fontSize: '18px',
-    margin: 0,
-    flex: 1,
-    textAlign: 'right',
-  },
-  logo: {
-    height: '51px',
-    width: 'auto',
-    objectFit: 'contain',
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '12px',
-  },
-  input: {
-    height: '45px',
-    fontSize: '16px',
-    borderRadius: '10px',
-    border: '1px solid #ddd',
-    padding: '0 12px',
-    boxSizing: 'border-box',
-    width: '100%',
-  },
-  button: {
-    height: '45px',
-    fontSize: '16px',
-    backgroundColor: '#000',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '10px',
-    cursor: 'pointer',
-    boxSizing: 'border-box',
-    width: '100%',
-  },
-  signupSection: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '24px',
-    marginTop: '10px',
-    paddingTop: '10px',
-  },
-  notMemberText: {
-    color: '#888',
-    fontSize: '14px',
-    opacity: 0.6,
-    margin: 0,
-  },
-  signupButton: {
-    fontSize: '15px',
-    color: '#333',
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
-    padding: '0',
-    margin: '0',
-  },
 };
 
 export default SignInPage;
