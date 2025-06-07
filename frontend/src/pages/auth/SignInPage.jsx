@@ -4,12 +4,17 @@ import { useNavigate } from 'react-router-dom';
 import useUserStore from '../../store/userStore';
 
 const SignInPage = () => {
-  const [formData, setFormData] = useState({ id: '', password: '' });
+  const [formData, setFormData] = useState({ userId: '', password: '' });
+  const [loading, setLoading] = useState(true); // 유저 로딩 상태
   const { signIn, fetchUsers } = useUserStore();
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchUsers();
+    const loadUsers = async () => {
+      await fetchUsers(); // 유저 데이터 불러오기
+      setLoading(false);  // 로딩 완료 후 로그인 가능
+    };
+    loadUsers();
   }, []);
 
   const handleChange = (e) => {
@@ -19,12 +24,19 @@ const SignInPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (loading) {
+      alert('유저 정보를 불러오는 중입니다. 잠시만 기다려주세요.');
+      return;
+    }
+
     const result = signIn(formData);
     if (!result.success) {
       alert(result.message);
       return;
     }
-    alert(`환영합니다, ${result.user.username}님!`);
+
+    alert(`환영합니다, ${result.user.nickname}님!`);
+
     if (result.user.role === 'admin') {
       navigate('/admin');
     } else {
@@ -46,11 +58,10 @@ const SignInPage = () => {
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <input
             type="text"
-            name="id"
+            name="userId"
             placeholder="아이디"
-            value={formData.id}
+            value={formData.userId}
             onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
           />
           <input
             type="password"
@@ -58,36 +69,14 @@ const SignInPage = () => {
             placeholder="비밀번호"
             value={formData.password}
             onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
           />
-          <button
-            type="submit"
-            style={{
-              padding: 12,
-              fontSize: '1.2rem',
-              background: 'black',
-              color: 'white',
-              border: 'none',
-              borderRadius: 5,
-            }}
-          >
-            로그인
-          </button>
+          <button type="submit">로그인</button>
         </form>
-        <button
-  onClick={goToSignUp}
-  style={{
-    marginTop: 12,
-    background: 'transparent',
-    border: 'none',
-    color: '#888',          // ✅ 회색
-    opacity: 0.8,           // ✅ 흐릿하게
-    cursor: 'pointer',
-    fontSize: '1rem',
-  }}
->
-  아이디가 없으신가요?
-</button>
+        <div style={{ marginTop: 16, textAlign: 'center' }}>
+          <span onClick={goToSignUp} style={{ color: '#999', fontSize: 13, cursor: 'pointer' }}>
+            아이디가 없으신가요?
+          </span>
+        </div>
       </div>
     </div>
   );

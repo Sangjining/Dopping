@@ -1,16 +1,38 @@
 [
   {
-    "id": "admin",
-    "password": "adminpass",
-    "username": "관리자",
-    "role": "admin",
-    "status": "ACTIVE"
+    "id": 1,
+    "userId": "user01",
+    "password": "1234",
+    "nickname": "홍길동",
+    "email": "hong@example.com",
+    "phone": "010-1234-5678",
+    "birth": "1995-06-15",
+    "joinedAt": "2024-03-10",
+    "role": "user",
+    "status": "active"
   },
   {
-    "id": "test123",
-    "password": "pass123",
-    "username": "테스터",
+    "id": 2,
+    "userId": "user02",
+    "password": "1234",
+    "nickname": "김영희",
+    "email": "kim@example.com",
+    "phone": "010-8888-4444",
+    "birth": "1998-12-03",
+    "joinedAt": "2024-04-01",
     "role": "user",
-    "status": "ACTIVE"
+    "status": "suspended"
+  },
+  {
+    "id": 3,
+    "userId": "admin01",
+    "password": "adminpass",
+    "nickname": "관리자",
+    "email": "admin@example.com",
+    "phone": "010-0000-0000",
+    "birth": "1990-01-01",
+    "joinedAt": "2024-01-01",
+    "role": "admin",
+    "status": "active"
   }
 ]

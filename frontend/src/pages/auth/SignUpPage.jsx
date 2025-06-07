@@ -5,10 +5,13 @@ import useUserStore from '../../store/userStore';
 
 const SignUpPage = () => {
   const [formData, setFormData] = useState({
-    id: '',
+    userId: '',
     password: '',
     confirmPassword: '',
-    username: '',
+    nickname: '',
+    email: '',
+    phone: '',
+    birth: '',
   });
 
   const { signUp } = useUserStore();
@@ -27,9 +30,12 @@ const SignUpPage = () => {
     }
 
     const result = signUp({
-      id: formData.id,
+      userId: formData.userId,
       password: formData.password,
-      username: formData.username,
+      nickname: formData.nickname,
+      email: formData.email,
+      phone: formData.phone,
+      birth: formData.birth,
     });
 
     if (!result.success) {
@@ -47,51 +53,14 @@ const SignUpPage = () => {
         <img src={DoppingLogo} alt="Dopping 로고" style={{ width: 150, marginBottom: 24 }} />
         <h2 style={{ textAlign: 'center', fontSize: '1.2rem' }}>회원가입</h2>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <input
-            type="text"
-            name="id"
-            placeholder="아이디"
-            value={formData.id}
-            onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="비밀번호"
-            value={formData.password}
-            onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
-          />
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="비밀번호 확인"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
-          />
-          <input
-            type="text"
-            name="username"
-            placeholder="사용자 이름"
-            value={formData.username}
-            onChange={handleChange}
-            style={{ padding: 12, fontSize: '1.2rem', borderRadius: 5, border: '1px solid #ccc' }}
-          />
-          <button
-            type="submit"
-            style={{
-              padding: 12,
-              fontSize: '1.2rem',
-              background: 'black',
-              color: 'white',
-              border: 'none',
-              borderRadius: 5,
-            }}
-          >
-            회원가입
-          </button>
+          <input type="text" name="userId" placeholder="아이디" value={formData.userId} onChange={handleChange} />
+          <input type="password" name="password" placeholder="비밀번호" value={formData.password} onChange={handleChange} />
+          <input type="password" name="confirmPassword" placeholder="비밀번호 확인" value={formData.confirmPassword} onChange={handleChange} />
+          <input type="text" name="nickname" placeholder="닉네임" value={formData.nickname} onChange={handleChange} />
+          <input type="email" name="email" placeholder="이메일" value={formData.email} onChange={handleChange} />
+          <input type="text" name="phone" placeholder="전화번호" value={formData.phone} onChange={handleChange} />
+          <input type="date" name="birth" placeholder="생년월일" value={formData.birth} onChange={handleChange} />
+          <button type="submit">회원가입</button>
         </form>
       </div>
     </div>
@@ -99,3 +68,4 @@ const SignUpPage = () => {
 };
 
 export default SignUpPage;
+
