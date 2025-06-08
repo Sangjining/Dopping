@@ -38,7 +38,7 @@ export default BannerSlider;
 const SliderWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 600px;
+  height: 800px;
   overflow: hidden;
   margin-top: 60px;
 `;
