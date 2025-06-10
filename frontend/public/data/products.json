@@ -1,0 +1,53 @@
+[
+  {
+    "id":1,
+    "image": ["https://www.spao.com/web/product/small/202504/eb781f20301ae6ab7961f58a9afc79d0.jpg",
+              "https://www.spao.com/web/product/extra/small/202504/b82939487cfa6b15f1ef7ae62c1257ee.jpg",
+              "https://www.spao.com/web/product/extra/small/202504/36246c1d59f6632d62927b972f3e5164.jpg"
+    ],
+    "name": "세미 크롭 슬림 반팔티",
+    "price": 17910,
+    "description": "여름철 착용하기 좋은 얇고 부드러운 반팔티입니다. 데일리룩에 잘 어울려요."
+  },
+  {
+    "id":2,
+    "image": ["https://www.spao.com/web/product/small/202504/0bd895864dcbf38c02425864e9291c57.jpg",
+              "https://www.spao.com/web/product/extra/small/202501/4d30cd37cb98f4c8035b4e2ce67f0561.jpg",
+              "https://www.spao.com/web/product/extra/small/202501/1dc3ad70878038d8919968bf8a0e485e.jpg"
+    ],
+    "name": "썸머 카디건",
+    "price": 20930,
+    "description": "시원하고 가벼운 여름용 카디건. 자외선 차단 기능도 있어요!"
+  },
+  {
+    "id":3,
+    "image": ["https://www.spao.com/web/product/small/202504/ca0c87c57a82f3844056e78dd1cd6bcd.jpg",
+              "https://cafe24img.poxo.com/spao/web/product/extra/small/202504/8d61d28b5458a0f718fea55f18483dfa.jpg",
+              "https://cafe24img.poxo.com/spao/web/product/extra/small/202504/4eb301aa183dc7424add179fe886b5e7.jpg"
+    ],
+    "name": "루즈핏 반팔 티",
+    "price":19900,
+    "description": "여름철 착용하기 좋은 얇고 부드러운 반팔티입니다. 데일리룩에 잘 어울려요."
+  },
+  {
+    "id":4,
+    "image": ["https://www.spao.com/web/product/small/202504/1cd5551f16c2198088dcf697ff2ed4a4.jpg"],
+    "name": "린넨 오버핏 반팔 셔츠",
+    "price": 27930,
+    "description": "여름철 착용하기 좋은 얇고 부드러운 반팔티입니다. 데일리룩에 잘 어울려요."
+  },
+  {
+    "id":5,
+    "image": ["https://www.spao.com/web/product/small/202504/7602b61ee1df77ade6ab7b36b45bd623.jpg"],
+    "name": "폴로 칼라 반팔티",
+    "price": 29900,
+    "description": "여름철 착용하기 좋은 얇고 부드러운 반팔티입니다. 데일리룩에 잘 어울려요."
+  },
+  {
+    "id":6,
+    "image": ["https://www.spao.com/web/product/small/202504/626c6e7d4c9e3323fb97e542663661ff.jpg"],
+    "name": "옥스포드 오비핏 반팔 셔츠",
+    "price": 25130,
+    "description": "여름철 착용하기 좋은 얇고 부드러운 셔츠입니다. 데일리룩에 잘 어울려요."
+  }
+]

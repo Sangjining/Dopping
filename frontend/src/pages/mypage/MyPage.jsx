@@ -1,13 +1,48 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from '../../container/header/Header';
 import Footer from '../../container/footer/Footer';
 import DoppingLogo from '../../assets/Dopping.svg';
+import useUserStore from '../../store/userStore';
 
 const MyPage = () => {
-  const user = {
-    name: '홍길동',
-    id: 'gildong123',
-    joinedAt: '2024-12-01',
+  const {
+    currentUser,
+    users,
+    payments,
+    inquiries,
+    fetchUsers,
+    fetchPayments,
+    fetchInquiries,
+    updateUserInfo,
+  } = useUserStore();
+
+  const [editMode, setEditMode] = useState(false);
+  const [form, setForm] = useState({ nickname: '', email: '', phone: '' });
+
+  useEffect(() => {
+    fetchUsers();
+    fetchPayments();
+    fetchInquiries();
+  }, []);
+
+  const user = users.find((u) => u.userId === currentUser?.userId);
+  const myPayments = payments.filter((p) => p.userId === currentUser?.userId);
+  const myInquiries = inquiries.filter((q) => q.email === user?.email);
+
+  useEffect(() => {
+    if (user) {
+      setForm({ nickname: user.nickname, email: user.email, phone: user.phone });
+    }
+  }, [user]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSave = () => {
+    updateUserInfo(currentUser.userId, form);
+    setEditMode(false);
   };
 
   return (
@@ -20,32 +55,54 @@ const MyPage = () => {
           <h2 style={styles.title}>마이페이지</h2>
         </div>
 
-        <div style={styles.infoBox}>
-          <div style={styles.infoItem}>
-            <span style={styles.label}>이름</span>
-            <span style={styles.value}>{user.name}</span>
+        {user ? (
+          <div style={styles.infoBox}>
+            {editMode ? (
+              <>
+                <input name="nickname" value={form.nickname} onChange={handleChange} style={styles.input} />
+                <input name="email" value={form.email} onChange={handleChange} style={styles.input} />
+                <input name="phone" value={form.phone} onChange={handleChange} style={styles.input} />
+                <button style={styles.button} onClick={handleSave}>저장</button>
+              </>
+            ) : (
+              <>
+                <div style={styles.infoItem}><span style={styles.label}>이름</span><span style={styles.value}>{user.nickname}</span></div>
+                <div style={styles.infoItem}><span style={styles.label}>이메일</span><span style={styles.value}>{user.email}</span></div>
+                <div style={styles.infoItem}><span style={styles.label}>전화번호</span><span style={styles.value}>{user.phone}</span></div>
+                <div style={styles.infoItem}><span style={styles.label}>가입일</span><span style={styles.value}>{user.joinedAt}</span></div>
+                <button style={styles.button} onClick={() => setEditMode(true)}>회원정보 수정</button>
+              </>
+            )}
           </div>
-          <div style={styles.infoItem}>
-            <span style={styles.label}>아이디</span>
-            <span style={styles.value}>{user.id}</span>
-          </div>
-          <div style={styles.infoItem}>
-            <span style={styles.label}>가입일</span>
-            <span style={styles.value}>{user.joinedAt}</span>
-          </div>
-        </div>
+        ) : (
+          <p>로그인된 사용자 정보가 없습니다.</p>
+        )}
 
-        <div style={styles.buttonRow}>
-          <button style={styles.button} onClick={() => alert('회원정보 수정')}>
-            회원정보 수정
-          </button>
-          <button style={styles.button} onClick={() => alert('주문내역 보기')}>
-            주문내역 보기
-          </button>
-          <button style={styles.button} onClick={() => alert('장바구니 이동')}>
-            장바구니
-          </button>
-        </div>
+        <h3 style={styles.subTitle}>💳 결제 내역</h3>
+        {myPayments.length === 0 ? (
+          <p style={styles.empty}>결제 내역이 없습니다.</p>
+        ) : (
+          <ul style={styles.list}>
+            {myPayments.map((p) => (
+              <li key={p.paymentId} style={styles.listItem}>
+                [{p.createdAt}] {p.amount.toLocaleString()}원 ({p.method}) - {p.status}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <h3 style={styles.subTitle}>❓ 문의 내역</h3>
+        {myInquiries.length === 0 ? (
+          <p style={styles.empty}>문의 내역이 없습니다.</p>
+        ) : (
+          <ul style={styles.list}>
+            {myInquiries.map((q) => (
+              <li key={q.id} style={styles.listItem}>
+                [{q.createdAt}] {q.title} - {q.status}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <Footer />
@@ -55,72 +112,79 @@ const MyPage = () => {
 
 const styles = {
   container: {
+    backgroundColor: '#f4f4f4',
     minHeight: '100vh',
-    paddingTop: '60px',
-    paddingBottom: '120px',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    backgroundColor: '#f9f9f9',
+    paddingBottom: '50px',
   },
   card: {
-    width: '100%',
-    maxWidth: '400px',
+    maxWidth: '700px',
+    margin: '50px auto',
     backgroundColor: '#fff',
-    borderRadius: '12px',
-    padding: '24px',
-    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-    boxSizing: 'border-box',
+    borderRadius: '8px',
+    padding: '30px',
+    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
   },
   titleRow: {
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '24px',
+    marginBottom: '20px',
   },
   logo: {
-    height: '48px',
-    objectFit: 'contain',
+    width: '40px',
+    marginRight: '10px',
   },
   title: {
-    fontSize: '20px',
-    fontWeight: '600',
-    margin: 0,
+    fontSize: '24px',
+    fontWeight: 'bold',
+  },
+  subTitle: {
+    marginTop: '40px',
+    fontSize: '18px',
+    fontWeight: 'bold',
   },
   infoBox: {
-    borderTop: '1px solid #eee',
-    borderBottom: '1px solid #eee',
-    padding: '16px 0',
     marginBottom: '20px',
   },
   infoItem: {
     display: 'flex',
     justifyContent: 'space-between',
     padding: '8px 0',
-    fontSize: '15px',
+    borderBottom: '1px solid #eee',
   },
   label: {
-    color: '#666',
-    fontWeight: '500',
+    fontWeight: 'bold',
   },
   value: {
-    color: '#222',
-    fontWeight: '400',
+    color: '#555',
   },
-  buttonRow: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
+  input: {
+    width: '100%',
+    padding: '8px',
+    marginBottom: '10px',
+    border: '1px solid #ccc',
+    borderRadius: '4px',
   },
   button: {
-    height: '44px',
-    fontSize: '15px',
-    borderRadius: '8px',
-    border: '1px solid #ddd',
-    backgroundColor: '#000',
+    padding: '10px',
+    marginTop: '10px',
+    backgroundColor: '#007bff',
     color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
     cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
+  },
+  list: {
+    listStyle: 'none',
+    padding: 0,
+    margin: 0,
+  },
+  listItem: {
+    padding: '10px',
+    borderBottom: '1px solid #eee',
+  },
+  empty: {
+    color: '#888',
+    fontStyle: 'italic',
   },
 };
 

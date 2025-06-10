@@ -1,0 +1,27 @@
+[
+  {
+    "image": "https://www.spao.com/web/product/medium/202501/509ea97dae9251c75a8eba9e8df02f1f.jpg" ,
+    "name": "NO.1: 레귤러핏 반팔티",
+    "price": 15900
+  },
+  {
+    "image": "https://www.spao.com/web/product/medium/202503/6542244ae366a4101fae3e2365de3603.jpg",
+    "name": "NO.2:NEWPORK 민소매",
+    "price": 15920
+  },
+  {
+    "image": "https://www.spao.com/web/product/medium/202504/b8eb34283276dcbb32f325eeb032010d.jpg",
+    "name": "NO.3:스프라이프 반팔티",
+    "price":20720
+  },
+  {
+    "image": "https://www.spao.com/web/product/medium/202504/cc39333185d142fb255675ecf7defad8.jpg",
+    "name": "NO.4:세미 크롭 루즈핏 반팔티",
+    "price": 17900
+  },
+  {
+    "image": "https://www.spao.com/web/product/medium/202503/43c045d12309d8cdcebac3f2c39af221.jpg",
+    "name": "NO.5:래글런 셔링 크롭 반팔티",
+    "price": 20720
+  }
+]

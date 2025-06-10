@@ -33,95 +33,69 @@ const Header = () => {
   const handleMyPageClick = () => {
     const user = JSON.parse(localStorage.getItem('user'));
     if (user) {
-      goTo('/mypage');
+      navigate('/mypage');
     } else {
-      goTo('/signin');
+      navigate('/signin');
     }
   };
 
   return (
     <>
     <header className={styles.headerContainer}>
-  <button className={styles.menuButton} onClick={toggleSidebar}>
-    <FiMenu />
-  </button>
-  <img src={DoppingLogo} alt="Dopping 로고" className={styles.logo} />
-  <div className={styles.iconGroup}>
-    {isSearchOpen && (
-      <div className={styles.searchModal}>
-        <input
-          type="text"
-          value={searchText}
-          onChange={e => setSearchText(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="검색어 입력"
-          className={styles.searchInput}
-          autoFocus
-        />
+      <button className={styles.menuButton} onClick={toggleSidebar}>
+        <FiMenu />
+      </button>
+      <img src={DoppingLogo} alt="Dopping 로고" className={styles.logo} />
+      <div className={styles.iconGroup}>
+        {isSearchOpen && (
+          <div className={styles.searchModal}>
+            <input
+              type="text"
+              value={searchText}
+              onChange={e => setSearchText(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="검색어 입력"
+              className={styles.searchInput}
+              autoFocus
+            />
+          </div>
+        )}
+        <FiSearch onClick={handleSearchClick} style={{ cursor: 'pointer' }} />
+        <FiShoppingBag onClick={() => goTo('/cart')} style={{ cursor: 'pointer' }} />
+        <FiUser onClick={handleMyPageClick} style={{ cursor: 'pointer' }} />
       </div>
-    )}
-    <FiSearch onClick={handleSearchClick} style={{ cursor: 'pointer' }} />
-    <FiShoppingBag onClick={() => goTo('/cart')} style={{ cursor: 'pointer' }} />
-    <FiUser onClick={handleMyPageClick} style={{ cursor: 'pointer' }} />
-  </div>
-</header>
+    </header>
 
-<div className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ''}`}>
-  <div>
-    <h2 className={styles.menuTitle}>메뉴</h2>
-    <nav>
-      <ul className={styles.menuList}>
-        <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
-        <li className={styles.menuItem} onClick={handleMyPageClick}>내 정보</li>
-        <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
-        <li className={styles.menuItem} onClick={() => goTo('/signin')}>로그인</li>
-        <li className={styles.menuItem} onClick={() => goTo('/signup')}>회원가입</li>
-        <li className={styles.menuItem} onClick={() => goTo('/category')}>상의</li>
-      </ul>
-    </nav>
-  </div>
-  <div>
-    <button
-      className={styles.logoutButton}
-      onClick={() => alert('로그아웃 기능은 나중에 구현됩니다')}
-    >
-      로그아웃
-    </button>
-  </div>
-</div>
-<div className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ''}`}>
-  <div>
-    <h2 className={styles.menuTitle}>메뉴</h2>
-    <nav>
-      <ul className={styles.menuList}>
-        <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
-        <li className={styles.menuItem} onClick={() => goTo('/mypage')}>내 정보</li>
-        <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
-        <li className={styles.menuItem} onClick={() => goTo('/signin')}>로그인</li>
-        <li className={styles.menuItem} onClick={() => goTo('/signup')}>회원가입</li>
-        <li className={styles.menuItem} onClick={() => goTo('/group purchase')}>공동구매</li>
-        <li className={styles.menuItem} onClick={() => goTo('/best')}>BEST</li>
-        <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>
-      </ul>
-    </nav>
-  </div>
-  <div>
-    <button
-      className={styles.logoutButton}
-      onClick={() => alert('로그아웃 기능은 나중에 구현됩니다')}
-    >
-      로그아웃
-    </button>
-  </div>
-</div>
+    <div className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ''}`}>
+      <div>
+        <h2 className={styles.menuTitle}>메뉴</h2>
+        <nav>
+          <ul className={styles.menuList}>
+            <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
+            <li className={styles.menuItem} onClick={handleMyPageClick}>내 정보</li>
+            <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
+            <li className={styles.menuItem} onClick={() => goTo('/signin')}></li>
+            <li className={styles.menuItem} onClick={() => goTo('/signup')}></li>
+            <li className={styles.menuItem} onClick={() => goTo('/category')}>상의</li>
+          </ul>
+        </nav>
+      </div>
+      <div>
+        <button
+          className={styles.logoutButton}
+          onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}
+        >
+          로그아웃
+        </button>
+      </div>
+    </div>
 
-<div
-  className={styles.overlay}
-  style={{ display: isSidebarOpen ? 'block' : 'none' }}
-  onClick={closeSidebar}
-/>
-</>
-      
+    <div
+      className={styles.overlay}
+      style={{ display: isSidebarOpen ? 'block' : 'none' }}
+      onClick={closeSidebar}
+    />
+    </>
   );
 };
 
