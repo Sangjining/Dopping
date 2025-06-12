@@ -24,6 +24,9 @@ import Cart from './pages/cart/Cart.jsx';
 // 마이페이지 컴포넌트
 import MyPage from './pages/mypage/MyPage.jsx';
 
+// 펀딩 컴포넌트
+import FundingCreatePage from './pages/funding/FundingCreatePage.jsx'
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -36,6 +39,7 @@ const router = createBrowserRouter([
       { path: 'signin', element: <SignInPage /> },       // 🟢 MainLayout 안으로 이동
       { path: 'cart', element: <Cart /> },               // 🟢 MainLayout 안으로 이동
       { path: 'mypage', element: <MyPage /> },           // 🟢 MainLayout 안으로 이동
+      { path: 'funding', element: <FundingCreatePage /> }
     ],
   },
   {
