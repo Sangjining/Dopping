@@ -4,19 +4,20 @@ import { USER_STATUS } from '../constants/userStatus';
 
 const useUserStore = create((set, get) => ({
   users: [],
-  currentUser: null,
+  currentUser: JSON.parse(localStorage.getItem('user')) || null, // ✅ 초기 복원
 
-  // 유저 데이터 로딩
+  // ✅ 유저 데이터 로딩 (캐시 방지)
   fetchUsers: async () => {
     try {
-      const response = await axios.get('/data/users.json');
+      const timestamp = Date.now(); // ⏱ 캐시 우회를 위한 쿼리 파라미터
+      const response = await axios.get(`/data/users.json?t=${timestamp}`);
       set({ users: response.data });
     } catch (error) {
       console.error('유저 데이터 로딩 실패:', error);
     }
   },
 
-  // 회원가입
+  // ✅ 회원가입
   signUp: (formData) => {
     const { users } = get();
     const exists = users.some((user) => user.userId === formData.userId);
@@ -25,14 +26,14 @@ const useUserStore = create((set, get) => ({
     }
 
     const newUser = {
-      id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+      id: users.length > 0 ? Math.max(...users.map((u) => u.id)) + 1 : 1,
       userId: formData.userId,
       password: formData.password,
       nickname: formData.nickname,
       email: formData.email,
       phone: formData.phone,
       birth: formData.birth,
-      joinedAt: new Date().toISOString().split('T')[0], // YYYY-MM-DD
+      joinedAt: new Date().toISOString().split('T')[0],
       role: 'user',
       status: USER_STATUS.ACTIVE.code,
     };
@@ -42,28 +43,37 @@ const useUserStore = create((set, get) => ({
     return { success: true };
   },
 
-  // 로그인
+  // ✅ 로그인
   signIn: ({ userId, password }) => {
     const { users } = get();
-    const user = users.find((u) => u.userId === userId && u.password === password);
+
+    // 공백 제거 및 대소문자 무시 비교
+    const trimmedId = userId.trim().toLowerCase();
+    const trimmedPw = password.trim();
+
+    const user = users.find(
+      (u) => u.userId.toLowerCase() === trimmedId && u.password === trimmedPw
+    );
+
     if (user) {
       set({ currentUser: user });
+      localStorage.setItem('user', JSON.stringify(user));
       return { success: true, user };
     }
+
     return { success: false, message: '아이디 또는 비밀번호가 올바르지 않습니다.' };
   },
 
-  // 현재 로그인 유저 반환
-  getCurrentUser: () => {
-    return get().currentUser || null;
-  },
-
-  // 로그아웃
+  // ✅ 로그아웃
   signOut: () => {
     set({ currentUser: null });
+    localStorage.removeItem('user');
   },
 
-  // 유저 상태 토글
+  // ✅ 현재 로그인 유저 반환
+  getCurrentUser: () => get().currentUser || null,
+
+  // ✅ 유저 상태 토글
   toggleUserStatus: (id) =>
     set((state) => ({
       users: state.users.map((user) =>
@@ -79,36 +89,51 @@ const useUserStore = create((set, get) => ({
       ),
     })),
 
-  // 유저 삭제
+  // ✅ 유저 삭제
   deleteUser: (id) =>
     set((state) => ({
       users: state.users.filter((user) => user.id !== id),
     })),
 
-  // 유저 정보 수정 (🆕 마이페이지에서 사용)
+  // ✅ 유저 정보 수정
   updateUserInfo: (userId, newData) =>
-    set((state) => ({
-      users: state.users.map((user) =>
+    set((state) => {
+      const updatedUsers = state.users.map((user) =>
         user.userId === userId ? { ...user, ...newData } : user
-      ),
-    })),
+      );
+      const updatedCurrentUser =
+        state.currentUser?.userId === userId
+          ? { ...state.currentUser, ...newData }
+          : state.currentUser;
 
-  // 결제 불러오기
+      if (updatedCurrentUser) {
+        localStorage.setItem('user', JSON.stringify(updatedCurrentUser));
+      }
+
+      return {
+        users: updatedUsers,
+        currentUser: updatedCurrentUser,
+      };
+    }),
+
+  // ✅ 결제 데이터
   payments: [],
   fetchPayments: async () => {
     try {
-      const res = await axios.get('/data/payments.json');
+      const timestamp = Date.now();
+      const res = await axios.get(`/data/payments.json?t=${timestamp}`);
       set({ payments: res.data });
     } catch (err) {
       console.error('결제 데이터 불러오기 실패:', err);
     }
   },
 
-  // 문의 불러오기
+  // ✅ 문의 데이터
   inquiries: [],
   fetchInquiries: async () => {
     try {
-      const res = await axios.get('/data/inquiries.json');
+      const timestamp = Date.now();
+      const res = await axios.get(`/data/inquiries.json?t=${timestamp}`);
       set({ inquiries: res.data });
     } catch (err) {
       console.error('문의 데이터 불러오기 실패:', err);
@@ -117,5 +142,3 @@ const useUserStore = create((set, get) => ({
 }));
 
 export default useUserStore;
-
-
