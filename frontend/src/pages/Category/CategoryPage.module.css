@@ -2,6 +2,15 @@
   padding: 2rem;
 }
 
+.topImage {
+  width: 100%;
+  max-width: 160px; /* 사진처럼 작고 깔끔한 비율 */
+  height: auto;
+  margin-top: 50px;
+  margin-bottom: 16px;
+}
+
+
 .productGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
