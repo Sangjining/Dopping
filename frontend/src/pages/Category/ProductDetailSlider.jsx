@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import styles from './ProductDetailSlider.module.css';
 
 const ProductDetailSlider = ({ images }) => {
   const [current, setCurrent] = useState(0);
@@ -17,35 +17,12 @@ const ProductDetailSlider = ({ images }) => {
   };
 
   return (
-    <SliderWrapper>
-      <ArrowButton onClick={prevSlide}>&lt;</ArrowButton>
-      <Image src={images[current]} alt={`Slide ${current + 1}`} />
-      <ArrowButton onClick={nextSlide}>&gt;</ArrowButton>
-    </SliderWrapper>
-  );
-};
+  <div className={styles.sliderWrapper}>
+  <button className={`${styles.arrowButton} ${styles.left}`} onClick={prevSlide}>&lt;</button>
+  <img className={styles.sliderImage} src={images[current]} alt={`Slide ${current + 1}`} />
+  <button className={`${styles.arrowButton} ${styles.right}`} onClick={nextSlide}>&gt;</button>
+</div>
+)};
+
 
 export default ProductDetailSlider;
-
-const SliderWrapper = styled.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
-const Image = styled.img`
-  width: 500px;
-  height: 900px;
-  border-radius: 12px;
-  object-fit: cover;
-  margin:4rem auto;
-`;
-
-const ArrowButton = styled.button`
-  background: transparent;
-  border: none;
-  font-size: 2rem;
-  cursor: pointer;
-  margin: 0 1rem;
-`;
