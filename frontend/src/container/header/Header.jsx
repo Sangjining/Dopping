@@ -45,7 +45,9 @@ const Header = () => {
       <button className={styles.menuButton} onClick={toggleSidebar}>
         <FiMenu />
       </button>
-      <img src={DoppingLogo} alt="Dopping 로고" className={styles.logo} />
+      <img src={DoppingLogo} alt="Dopping 로고" className={styles.logo} onClick={() => goTo('/')} 
+    style={{ cursor: 'pointer' }} // 마우스 오버 시 포인터 변경
+  />
       <div className={styles.iconGroup}>
         {isSearchOpen && (
           <div className={styles.searchModal}>
