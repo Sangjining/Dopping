@@ -1,12 +1,19 @@
+// src/Component/Category/ProductCard.jsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from './productcard.module.css';
 
 const ProductCard = ({ product }) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
   return (
-    <div className={styles.productCard}>
+    <div className={styles.productCard} onClick={handleClick} style={{ cursor: 'pointer' }}>
       <div className={styles.thumbnail}>
-        {/* 이미지가 없으면 배경색만 나오지만, 이미지 URL 있으면 이렇게 넣을 수 있음 */}
-        {/* <img src={product.imageUrl} alt={product.name} /> */}
+        <img src={product.imageUrl} alt={product.name} />
       </div>
       <div className={styles.productName}>{product.name}</div>
       <div className={styles.productPrice}>{product.price.toLocaleString()}원</div>
