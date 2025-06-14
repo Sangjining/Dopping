@@ -58,7 +58,10 @@ const Main = () => {
             <ProductPrice>{product.price.toLocaleString()}원</ProductPrice>
           </ProductCard>
         ))}
+
       </ProductGrid>
+        {/* ✨ Fuding Pick */}
+      <SectionTitle>✨ Fuding Pick</SectionTitle>
 
       <DummyContent />
       <InfoSection>ⓒ 2025 Dopping. All rights reserved.</InfoSection>
@@ -160,6 +163,6 @@ const InfoSection = styled.div`
 `;
 
 const DummyContent = styled.div`
-  height: 100px;
+  height: 600px;
   background-color: #f9f9f9;
 `;
