@@ -5,7 +5,14 @@
     "creator": "greenmaker",
     "goalAmount": 5000000,
     "currentAmount": 1250000,
-    "status": "pending"
+    "status": "pending",
+    "participants": [
+      {
+        "fundingId": 1,
+        "userId": "hong123",
+        "amount": 10000
+      }
+    ]
   },
   {
     "fundingId": 2,
@@ -13,7 +20,19 @@
     "creator": "ecostyle",
     "goalAmount": 3000000,
     "currentAmount": 3100000,
-    "status": "approved"
+    "status": "approved",
+    "participants": [
+      {
+        "fundingId": 2,
+        "userId": "kim456",
+        "amount": 5000
+      },
+      {
+        "fundingId": 2,
+        "userId": "hong123",
+        "amount": 20000
+      }
+    ]
   },
   {
     "fundingId": 3,
@@ -21,7 +40,14 @@
     "creator": "rebag",
     "goalAmount": 7000000,
     "currentAmount": 500000,
-    "status": "rejected"
+    "status": "rejected",
+    "participants": [
+      {
+        "fundingId": 3,
+        "userId": "lee789",
+        "amount": 8000
+      }
+    ]
   },
   {
     "fundingId": 4,
@@ -29,7 +55,8 @@
     "creator": "solarlife",
     "goalAmount": 2000000,
     "currentAmount": 1500000,
-    "status": "approved"
+    "status": "approved",
+    "participants": []
   },
   {
     "fundingId": 5,
@@ -37,7 +64,8 @@
     "creator": "ecooffice",
     "goalAmount": 4000000,
     "currentAmount": 4000000,
-    "status": "closed"
+    "status": "closed",
+    "participants": []
   },
   {
     "fundingId": 6,
@@ -45,7 +73,8 @@
     "creator": "naturalsmile",
     "goalAmount": 1000000,
     "currentAmount": 850000,
-    "status": "pending"
+    "status": "pending",
+    "participants": []
   },
   {
     "fundingId": 7,
@@ -53,7 +82,8 @@
     "creator": "bagtree",
     "goalAmount": 2500000,
     "currentAmount": 2750000,
-    "status": "approved"
+    "status": "approved",
+    "participants": []
   },
   {
     "fundingId": 8,
@@ -61,7 +91,8 @@
     "creator": "greenbento",
     "goalAmount": 1500000,
     "currentAmount": 900000,
-    "status": "pending"
+    "status": "pending",
+    "participants": []
   },
   {
     "fundingId": 9,
@@ -69,7 +100,8 @@
     "creator": "artcycle",
     "goalAmount": 3500000,
     "currentAmount": 3550000,
-    "status": "closed"
+    "status": "closed",
+    "participants": []
   },
   {
     "fundingId": 10,
@@ -77,6 +109,7 @@
     "creator": "soapbean",
     "goalAmount": 1200000,
     "currentAmount": 400000,
-    "status": "rejected"
+    "status": "rejected",
+    "participants": []
   }
 ]

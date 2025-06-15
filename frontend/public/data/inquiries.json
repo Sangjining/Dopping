@@ -2,7 +2,7 @@
   {
     "id": 1,
     "userNickname": "홍길동",
-    "email": "hong@example.com",
+    "email": "hong123@example.com",
     "title": "로그인이 안돼요",
     "content": "비밀번호를 바꿨는데 로그인이 안됩니다.",
     "status": "pending",
@@ -11,7 +11,7 @@
   {
     "id": 2,
     "userNickname": "김영희",
-    "email": "kim@example.com",
+    "email": "kim456@example.com",
     "title": "문의 드립니다",
     "content": "회원 탈퇴는 어떻게 하나요?",
     "status": "answered",
@@ -21,7 +21,7 @@
   {
     "id": 3,
     "userNickname": "이민수",
-    "email": "lee@example.com",
+    "email": "lee789@example.com",
     "title": "이메일 변경 관련",
     "content": "이메일 주소를 수정하고 싶어요.",
     "status": "pending",

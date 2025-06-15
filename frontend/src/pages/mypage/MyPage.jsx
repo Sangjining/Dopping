@@ -17,6 +17,15 @@ const MyPage = () => {
   } = useUserStore();
 
   const [editMode, setEditMode] = useState(false);
+  const [fundings, setFundings] = useState([]); // ✅ 추가된 펀딩 상태
+
+  useEffect(() => {
+    fetch('/data/fundingData.json') // ✅ 펀딩 데이터 불러오기
+      .then(res => res.json())
+      .then(data => setFundings(data))
+      .catch(err => console.error('펀딩 데이터 로드 실패:', err));
+  }, []);
+
   const [form, setForm] = useState({ nickname: '', email: '', phone: '' });
 
   useEffect(() => {
@@ -103,6 +112,19 @@ const MyPage = () => {
             ))}
           </ul>
         )}
+
+        {/* ✅ 참여한 펀딩 내역 */}
+        <h3 style={styles.subTitle}>🎁 참여한 펀딩 내역</h3>
+        {fundings
+          .filter(f => f.participants.some(p => p.userId === currentUser.userId))
+          .map(f => {
+            const myParticipation = f.participants.find(p => p.userId === currentUser.userId);
+            return (
+              <div key={f.fundingId} style={{ marginBottom: '10px' }}>
+                <strong>{f.title}</strong> - {myParticipation.amount.toLocaleString()}원 참여
+              </div>
+            );
+          })}
       </div>
 
       <Footer />
@@ -189,3 +211,4 @@ const styles = {
 };
 
 export default MyPage;
+
