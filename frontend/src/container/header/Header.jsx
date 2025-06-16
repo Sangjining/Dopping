@@ -8,22 +8,10 @@ import styles from './Header.module.css'
 
 const Header = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
-  const [isSearchOpen, setSearchOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
   const navigate = useNavigate();
 
   const toggleSidebar = () => setSidebarOpen(prev => !prev);
   const closeSidebar = () => setSidebarOpen(false);
-
-  const handleSearchClick = () => setSearchOpen(prev => !prev);
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && searchText.trim()) {
-      console.log('🔍 검색어:', searchText);
-      setSearchText('');
-      setSearchOpen(false);
-    }
-  };
 
   const goTo = (path) => {
     navigate(path);
@@ -49,21 +37,6 @@ const Header = () => {
     style={{ cursor: 'pointer' }} // 마우스 오버 시 포인터 변경
   />
       <div className={styles.iconGroup}>
-        {isSearchOpen && (
-          <div className={styles.searchModal}>
-            <input
-              type="text"
-              value={searchText}
-              onChange={e => setSearchText(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="검색어 입력"
-              className={styles.searchInput}
-              autoFocus
-            />
-          </div>
-        )}
-        <FiSearch onClick={handleSearchClick} style={{ cursor: 'pointer' }} />
-        <FiShoppingBag onClick={() => goTo('/cart')} style={{ cursor: 'pointer' }} />
         <FiUser onClick={handleMyPageClick} style={{ cursor: 'pointer' }} />
       </div>
     </header>
@@ -75,7 +48,6 @@ const Header = () => {
           <ul className={styles.menuList}>
             <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
             <li className={styles.menuItem} onClick={handleMyPageClick}>내 정보</li>
-            <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
             <li className={styles.menuItem} onClick={() => goTo('/signin')}></li>
             <li className={styles.menuItem} onClick={() => goTo('/signup')}></li>
             <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>

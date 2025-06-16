@@ -62,7 +62,7 @@ const Main = () => {
       </ProductGrid>
         {/* ✨ Fuding Pick */}
       <SectionTitle>✨ Fuding Pick</SectionTitle>
-
+        
       <DummyContent />
       <InfoSection>ⓒ 2025 Dopping. All rights reserved.</InfoSection>
     </MainWrapper>
