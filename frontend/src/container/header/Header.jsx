@@ -63,7 +63,6 @@ const Header = () => {
           </div>
         )}
         <FiSearch onClick={handleSearchClick} style={{ cursor: 'pointer' }} />
-        <FiShoppingBag onClick={() => goTo('/cart')} style={{ cursor: 'pointer' }} />
         <FiUser onClick={handleMyPageClick} style={{ cursor: 'pointer' }} />
       </div>
     </header>
@@ -76,9 +75,8 @@ const Header = () => {
             <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
             <li className={styles.menuItem} onClick={handleMyPageClick}>내 정보</li>
             <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
-            <li className={styles.menuItem} onClick={() => goTo('/signin')}></li>
-            <li className={styles.menuItem} onClick={() => goTo('/signup')}></li>
             <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>
+            <li className={styles.menuItem} onClick={() => goTo('/funding')}>내 제품 등록하기</li>
           </ul>
         </nav>
       </div>

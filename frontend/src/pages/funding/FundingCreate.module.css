@@ -1,58 +1,95 @@
 .container {
   max-width: 600px;
-  margin: 0 auto;
-  padding: 32px;
+  margin: 200px auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .heading {
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 24px;
   text-align: center;
+  font-size: 24px;
+  margin-bottom: 32px;
+  color: #333;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
 }
 
 .label {
-  font-size: 14px;
-  font-weight: 500;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #444;
 }
 
 .input {
-  padding: 10px;
-  font-size: 14px;
+  padding: 12px;
   border: 1px solid #ccc;
   border-radius: 8px;
+  font-size: 16px;
+  transition: border 0.2s;
 }
 
-.button {
+.input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.fileInput {
+  padding: 8px;
+  font-size: 14px;
+}
+
+.imagePreview {
+   width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+}
+
+.select {
   padding: 12px;
-  background-color: #222;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #fff;
+}
+
+.textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.imagePreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.submitButton {
+  padding: 14px;
+  background-color: #007bff;
   color: white;
+  font-weight: bold;
   border: none;
   border-radius: 8px;
-  font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.2s;
 }
 
-.button:hover {
-  background-color: #444;
-}
-
-.preview {
-  text-align: center;
-}
-
-.image {
-  width: 200px;
-  border-radius: 8px;
-  margin-top: 8px;
+.submitButton:hover {
+  background-color: #0056b3;
 }

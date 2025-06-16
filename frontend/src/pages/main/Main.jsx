@@ -4,6 +4,7 @@ import BannerSlider from '../main/BannerSlider';
 import { Link } from 'react-router-dom';
 import { useProductStore } from '../../store/productStore';
 import { useMainImageStore } from '../../store/mainImageStore'; // 🔥 Dopping Pick용
+import useFundingStore from '../../store/fundingStore';
 
 const Main = () => {
   const products = useProductStore((state) => state.products);
@@ -12,10 +13,15 @@ const Main = () => {
   const mainImages = useMainImageStore((state) => state.mainImages);
   const fetchMainImages = useMainImageStore((state) => state.fetchMainImages);
 
+  const fundings = useFundingStore((state) => state.fundings);
+  const fetchFundings = useFundingStore((state) => state.fetchFundings);
+  const approvedFundings = fundings.filter((f) => f.status === 'approved');
+
   useEffect(() => {
     fetchProducts();
     fetchMainImages();
-  }, [fetchProducts, fetchMainImages]);
+    fetchFundings();
+  }, [fetchProducts, fetchMainImages, fetchFundings]);
 
   return (
     <MainWrapper>
@@ -37,10 +43,9 @@ const Main = () => {
           >
             <ProductCard>
               <ProductImage
-  src={Array.isArray(product.image) ? product.image[0] : product.image}
-  alt={product.name}
-/>
-
+                src={Array.isArray(product.image) ? product.image[0] : product.image}
+                alt={product.name}
+              />
               <ProductName>{product.name}</ProductName>
               <ProductPrice>{product.price.toLocaleString()}원</ProductPrice>
             </ProductCard>
@@ -58,10 +63,26 @@ const Main = () => {
             <ProductPrice>{product.price.toLocaleString()}원</ProductPrice>
           </ProductCard>
         ))}
-
       </ProductGrid>
-        {/* ✨ Fuding Pick */}
-      <SectionTitle>✨ Fuding Pick</SectionTitle>
+
+      {/* ✨ Funding Pick */}
+      <SectionTitle>✨ Funding Pick</SectionTitle>
+      <ProductGrid>
+        {approvedFundings.map((funding) => (
+          <ProductCard key={funding.fundingId}>
+            <ProductImage
+              src={funding.imagePreview || '/images/default.jpg'}
+              alt={funding.title}
+            />
+            <ProductName>{funding.title}</ProductName>
+            <ProductPrice>
+              {funding.currentAmount
+                ? `${funding.currentAmount.toLocaleString()}원 모금됨`
+                : `${funding.goalAmount.toLocaleString()}원 목표`}
+            </ProductPrice>
+          </ProductCard>
+        ))}
+      </ProductGrid>
 
       <DummyContent />
       <InfoSection>ⓒ 2025 Dopping. All rights reserved.</InfoSection>

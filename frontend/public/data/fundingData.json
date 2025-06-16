@@ -12,7 +12,11 @@
         "userId": "hong123",
         "amount": 10000
       }
-    ]
+    ],
+    "description": "제로웨이스트 키트로 일상 속 친환경 실천을 시작해보세요.",
+    "category": "eco",
+    "imagePreview": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR1hHw346O8H_BLs8QgzX4ao4a2WPn-Gg9acJ9vBNf_DpDIaSFa_NJ3-XmyezOVCPhGBd-C5wcmwCiz24zrigl8mXAKnprkcTs7BdUFTPei36z_6gd0AMXOrA",
+    "deadline": "2025-07-01"
   },
   {
     "fundingId": 2,
@@ -32,7 +36,11 @@
         "userId": "hong123",
         "amount": 20000
       }
-    ]
+    ],
+    "description": "친환경 소재로 제작된 텀블러로 일회용품 사용을 줄이세요.",
+    "category": "lifestyle",
+    "imagePreview": "https://www.intermarket.co.kr/data/thumbnail/goods/thumb-613cbb26172fb_568x568.jpg",
+    "deadline": "2025-07-15"
   },
   {
     "fundingId": 3,
@@ -47,7 +55,11 @@
         "userId": "lee789",
         "amount": 8000
       }
-    ]
+    ],
+    "description": "버려진 소재를 재활용해 만든 감성 가득 업사이클링 가방입니다.",
+    "category": "fashion",
+    "imagePreview": "/images/bag.jpg",
+    "deadline": "2025-07-10"
   },
   {
     "fundingId": 4,
@@ -56,7 +68,11 @@
     "goalAmount": 2000000,
     "currentAmount": 1500000,
     "status": "approved",
-    "participants": []
+    "participants": [],
+    "description": "전기가 없는 곳에서도 밝은 빛을! 태양광으로 충전되는 랜턴.",
+    "category": "energy",
+    "imagePreview": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTtYbl7jP-0IS9Ef6TbEXF9Bx_eJISYUaoV9YhkVOZvAj3FfUENjNYxuKG3gA4jP-aLAxv-hPpy4Qo64io4YDmmyyLkl_QcUnz3li2hoxZLsX3yu3p5vUe5Tg",
+    "deadline": "2025-07-20"
   },
   {
     "fundingId": 5,
@@ -65,7 +81,11 @@
     "goalAmount": 4000000,
     "currentAmount": 4000000,
     "status": "closed",
-    "participants": []
+    "participants": [],
+    "description": "노트북도 환경을 생각하자! 재활용 소재로 만든 보호 케이스.",
+    "category": "office",
+    "imagePreview": "/images/laptopcase.jpg",
+    "deadline": "2025-07-05"
   },
   {
     "fundingId": 6,
@@ -74,7 +94,11 @@
     "goalAmount": 1000000,
     "currentAmount": 850000,
     "status": "pending",
-    "participants": []
+    "participants": [],
+    "description": "플라스틱 대신 대나무! 자연을 위한 작은 실천, 칫솔 교체.",
+    "category": "daily",
+    "imagePreview": "/images/toothbrush.jpg",
+    "deadline": "2025-07-25"
   },
   {
     "fundingId": 7,
@@ -83,7 +107,11 @@
     "goalAmount": 2500000,
     "currentAmount": 2750000,
     "status": "approved",
-    "participants": []
+    "participants": [],
+    "description": "디자인과 친환경의 만남, 에코백으로 스타일을 더하세요.",
+    "category": "fashion",
+    "imagePreview": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQjrxChKYMhrZFuHOtem93hw_LFRdLyXz8VCa5ghZLTtN9XHXw8qUiZSMh9-T9Oou6JRowc2wy13JHYMWx1Pgfw6G7ohuxW0zuroWxNQT8zs1qijw1--4r1",
+    "deadline": "2025-07-12"
   },
   {
     "fundingId": 8,
@@ -92,7 +120,11 @@
     "goalAmount": 1500000,
     "currentAmount": 900000,
     "status": "pending",
-    "participants": []
+    "participants": [],
+    "description": "전자레인지도 OK! 친환경 도시락 용기로 건강한 식사 시작.",
+    "category": "kitchen",
+    "imagePreview": "/images/lunchbox.jpg",
+    "deadline": "2025-07-08"
   },
   {
     "fundingId": 9,
@@ -101,7 +133,11 @@
     "goalAmount": 3500000,
     "currentAmount": 3550000,
     "status": "closed",
-    "participants": []
+    "participants": [],
+    "description": "재활용 소재로 창의력을 발휘할 수 있는 아트 키트입니다.",
+    "category": "art",
+    "imagePreview": "/images/artkit.jpg",
+    "deadline": "2025-07-22"
   },
   {
     "fundingId": 10,
@@ -110,6 +146,10 @@
     "goalAmount": 1200000,
     "currentAmount": 400000,
     "status": "rejected",
-    "participants": []
+    "participants": [],
+    "description": "커피찌꺼기를 활용한 친환경 비누로 피부도 지구도 보호하세요.",
+    "category": "beauty",
+    "imagePreview": "/images/soap.jpg",
+    "deadline": "2025-07-30"
   }
 ]
