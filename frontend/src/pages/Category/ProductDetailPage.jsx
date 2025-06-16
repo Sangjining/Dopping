@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useProductStore } from '../../store/productStore';
 import ProductDetailSlider from './ProductDetailSlider';
 import styles from './ProductDetailPage.module.css';
+import PayButton from '../../Component/PayButton'
 
 function ProductDetailPage() {
   const { id } = useParams();
@@ -36,7 +37,7 @@ function ProductDetailPage() {
       <div className={styles.actions}>
         <button className={styles.like}>🤍 좋아요</button>
         <button className={styles.cart}>장바구니</button>
-        <button className={styles.buy}>구매하기</button>
+        <PayButton></PayButton>
       </div>
     </div>
   </div>
