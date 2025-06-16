@@ -8,22 +8,10 @@ import styles from './Header.module.css'
 
 const Header = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
-  const [isSearchOpen, setSearchOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
   const navigate = useNavigate();
 
   const toggleSidebar = () => setSidebarOpen(prev => !prev);
   const closeSidebar = () => setSidebarOpen(false);
-
-  const handleSearchClick = () => setSearchOpen(prev => !prev);
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && searchText.trim()) {
-      console.log('🔍 검색어:', searchText);
-      setSearchText('');
-      setSearchOpen(false);
-    }
-  };
 
   const goTo = (path) => {
     navigate(path);
@@ -74,7 +62,6 @@ const Header = () => {
           <ul className={styles.menuList}>
             <li className={styles.menuItem} onClick={() => goTo('/')}>홈</li>
             <li className={styles.menuItem} onClick={handleMyPageClick}>내 정보</li>
-            <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
             <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>
             <li className={styles.menuItem} onClick={() => goTo('/funding')}>내 제품 등록하기</li>
           </ul>
