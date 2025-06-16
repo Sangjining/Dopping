@@ -78,7 +78,7 @@ const Header = () => {
             <li className={styles.menuItem} onClick={() => goTo('/cart')}>장바구니</li>
             <li className={styles.menuItem} onClick={() => goTo('/signin')}></li>
             <li className={styles.menuItem} onClick={() => goTo('/signup')}></li>
-            <li className={styles.menuItem} onClick={() => goTo('/category')}>상의</li>
+            <li className={styles.menuItem} onClick={() => goTo('/category')}>카테고리</li>
           </ul>
         </nav>
       </div>
